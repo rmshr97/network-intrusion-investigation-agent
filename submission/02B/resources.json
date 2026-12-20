@@ -1,0 +1,33 @@
+{
+  "seconds": 103.91473240000778,
+  "peak_bytes": 1492287488,
+  "driver_peak": 67416064,
+  "server_peak": 1424949248,
+  "tool_peak": 4268032,
+  "samples": 507,
+  "incomplete_samples": 0,
+  "energy_j": 827.0850920004001,
+  "host_busy_fraction": 0.581547887535709,
+  "package_counter": {
+    "version": "3.3.3",
+    "backend": "windows_emi",
+    "channel": "RAPL_Package0_PKG",
+    "start": {
+      "energy_pWh": 151240540286111,
+      "time_100ns": 2340656347995,
+      "utc": 1797807702.5686722,
+      "monotonic": 234074.9182475
+    },
+    "end": {
+      "energy_pWh": 151470286145000,
+      "time_100ns": 2341695507881,
+      "utc": 1797807806.4846838,
+      "monotonic": 234178.8342585
+    },
+    "cpu_kWh": 0.00022974585888900002,
+    "joules": 827.0850920004001,
+    "counter_seconds": 103.91598859999999,
+    "watts": 7.959170702634302,
+    "measurement_seconds": 103.91601099999389
+  }
+}

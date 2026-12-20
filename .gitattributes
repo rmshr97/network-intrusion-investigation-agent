@@ -1,0 +1,4 @@
+# Keep source and configuration fingerprints stable on Windows.
+* text=auto eol=lf
+# Sample files are verbatim copies, including their original CRLF bytes.
+submission/02B/* -text -eol whitespace=cr-at-eol

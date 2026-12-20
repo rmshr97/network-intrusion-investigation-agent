@@ -1,0 +1,457 @@
+[
+  {
+    "slot": "01A",
+    "case_id": "0d7299de4b0e6ea6e19856b017ae77f9",
+    "session": "fa6734247fe7409e904baa5490f87e70",
+    "status": "interrupted",
+    "resources": {
+      "seconds": 16.11699330000556,
+      "peak_bytes": 1488277504,
+      "driver_peak": 67211264,
+      "server_peak": 1421070336,
+      "tool_peak": null,
+      "samples": 80,
+      "incomplete_samples": 0,
+      "energy_j": null,
+      "host_busy_fraction": 0.5608632395732298,
+      "counter_error": "ValueError",
+      "counter_start": {
+        "energy_pWh": 150280675158888,
+        "time_100ns": 2335444263406,
+        "utc": 1797807181.360236,
+        "monotonic": 233553.7098124
+      }
+    }
+  },
+  {
+    "slot": "01B",
+    "case_id": "0d7299de4b0e6ea6e19856b017ae77f9",
+    "session": "b6c7255a6660412db2f228be980f587f",
+    "status": "complete",
+    "resources": {
+      "seconds": 102.04761660000077,
+      "peak_bytes": 1490554880,
+      "driver_peak": 67186688,
+      "server_peak": 1423417344,
+      "tool_peak": 4243456,
+      "samples": 498,
+      "incomplete_samples": 0,
+      "energy_j": 810.0834159996001,
+      "host_busy_fraction": 0.575868932782116,
+      "package_counter": {
+        "version": "3.3.3",
+        "backend": "windows_emi",
+        "channel": "RAPL_Package0_PKG",
+        "start": {
+          "energy_pWh": 151015313086944,
+          "time_100ns": 2339634927751,
+          "utc": 1797807600.4266825,
+          "monotonic": 233972.7762589
+        },
+        "end": {
+          "energy_pWh": 151240336258055,
+          "time_100ns": 2340655418309,
+          "utc": 1797807702.4757328,
+          "monotonic": 234074.8253078
+        },
+        "cpu_kWh": 0.00022502317111100002,
+        "joules": 810.0834159996001,
+        "counter_seconds": 102.04905579999999,
+        "watts": 7.938176494128818,
+        "measurement_seconds": 102.04904889999307
+      }
+    },
+    "decision": "insufficient_evidence",
+    "model_calls": 4,
+    "tool_attempts": 4,
+    "prompt_tokens": 3251,
+    "completion_tokens": 213,
+    "additional_count": 0,
+    "validation": {
+      "structural_validation": "PASS",
+      "factual_review": "pending",
+      "resolved": 31,
+      "emitted": 31,
+      "missing_tools": [],
+      "investigation_id": "b293ca920a29437c9bf0714cd215f965"
+    }
+  },
+  {
+    "slot": "02A",
+    "case_id": "261136e1937161f46b7a56787fbba087",
+    "session": "b6c7255a6660412db2f228be980f587f",
+    "status": "complete",
+    "resources": {
+      "seconds": 150.8524796999991,
+      "peak_bytes": 1492119552,
+      "driver_peak": 67530752,
+      "server_peak": 1424691200,
+      "tool_peak": 4247552,
+      "samples": 733,
+      "incomplete_samples": 0,
+      "energy_j": 1200.2399040024002,
+      "host_busy_fraction": 0.5963126958232994,
+      "package_counter": {
+        "version": "3.3.3",
+        "backend": "windows_emi",
+        "channel": "RAPL_Package0_PKG",
+        "start": {
+          "energy_pWh": 151470533872777,
+          "time_100ns": 2341696451671,
+          "utc": 1797807806.579052,
+          "monotonic": 234178.9286272
+        },
+        "end": {
+          "energy_pWh": 151803933846111,
+          "time_100ns": 2343205001314,
+          "utc": 1797807957.4340706,
+          "monotonic": 234329.7836455
+        },
+        "cpu_kWh": 0.00033339997333400005,
+        "joules": 1200.2399040024002,
+        "counter_seconds": 150.8549643,
+        "watts": 7.956250625040917,
+        "measurement_seconds": 150.8550183000043
+      }
+    },
+    "decision": "insufficient_evidence",
+    "model_calls": 4,
+    "tool_attempts": 4,
+    "prompt_tokens": 5044,
+    "completion_tokens": 234,
+    "additional_count": 0,
+    "validation": {
+      "structural_validation": "PASS",
+      "factual_review": "pending",
+      "resolved": 23,
+      "emitted": 23,
+      "missing_tools": [],
+      "investigation_id": "70713a2511bd4f32b22a7d95ca63ece6"
+    }
+  },
+  {
+    "slot": "02B",
+    "case_id": "261136e1937161f46b7a56787fbba087",
+    "session": "b6c7255a6660412db2f228be980f587f",
+    "status": "complete",
+    "resources": {
+      "seconds": 103.91473240000778,
+      "peak_bytes": 1492287488,
+      "driver_peak": 67416064,
+      "server_peak": 1424949248,
+      "tool_peak": 4268032,
+      "samples": 507,
+      "incomplete_samples": 0,
+      "energy_j": 827.0850920004001,
+      "host_busy_fraction": 0.581547887535709,
+      "package_counter": {
+        "version": "3.3.3",
+        "backend": "windows_emi",
+        "channel": "RAPL_Package0_PKG",
+        "start": {
+          "energy_pWh": 151240540286111,
+          "time_100ns": 2340656347995,
+          "utc": 1797807702.5686722,
+          "monotonic": 234074.9182475
+        },
+        "end": {
+          "energy_pWh": 151470286145000,
+          "time_100ns": 2341695507881,
+          "utc": 1797807806.4846838,
+          "monotonic": 234178.8342585
+        },
+        "cpu_kWh": 0.00022974585888900002,
+        "joules": 827.0850920004001,
+        "counter_seconds": 103.91598859999999,
+        "watts": 7.959170702634302,
+        "measurement_seconds": 103.91601099999389
+      }
+    },
+    "decision": "insufficient_evidence",
+    "model_calls": 4,
+    "tool_attempts": 4,
+    "prompt_tokens": 3333,
+    "completion_tokens": 214,
+    "additional_count": 0,
+    "validation": {
+      "structural_validation": "PASS",
+      "factual_review": "pending",
+      "resolved": 31,
+      "emitted": 31,
+      "missing_tools": [],
+      "investigation_id": "d86c47801c374a979e07dec3aaef2f1d"
+    }
+  },
+  {
+    "slot": "03A",
+    "case_id": "485162cdc474e29947ccd083dca7f27f",
+    "session": "b6c7255a6660412db2f228be980f587f",
+    "status": "complete",
+    "resources": {
+      "seconds": 149.64145930000814,
+      "peak_bytes": 1496223744,
+      "driver_peak": 67944448,
+      "server_peak": 1428377600,
+      "tool_peak": 4243456,
+      "samples": 729,
+      "incomplete_samples": 0,
+      "energy_j": 1186.742494998,
+      "host_busy_fraction": 0.5959199122898611,
+      "package_counter": {
+        "version": "3.3.3",
+        "backend": "windows_emi",
+        "channel": "RAPL_Package0_PKG",
+        "start": {
+          "energy_pWh": 151804166984722,
+          "time_100ns": 2343206256150,
+          "utc": 1797807957.5594952,
+          "monotonic": 234329.9090703
+        },
+        "end": {
+          "energy_pWh": 152133817677777,
+          "time_100ns": 2344702689364,
+          "utc": 1797808107.2028484,
+          "monotonic": 234479.552423
+        },
+        "cpu_kWh": 0.000329650693055,
+        "joules": 1186.742494998,
+        "counter_seconds": 149.6433214,
+        "watts": 7.930474169480711,
+        "measurement_seconds": 149.64335269998992
+      }
+    },
+    "decision": "insufficient_evidence",
+    "model_calls": 4,
+    "tool_attempts": 4,
+    "prompt_tokens": 4986,
+    "completion_tokens": 233,
+    "additional_count": 0,
+    "validation": {
+      "structural_validation": "PASS",
+      "factual_review": "pending",
+      "resolved": 23,
+      "emitted": 23,
+      "missing_tools": [],
+      "investigation_id": "cd865bd4215a48a6b965a88fdded4028"
+    }
+  },
+  {
+    "slot": "03B",
+    "case_id": "485162cdc474e29947ccd083dca7f27f",
+    "session": "b6c7255a6660412db2f228be980f587f",
+    "status": "complete",
+    "resources": {
+      "seconds": 117.21678850002354,
+      "peak_bytes": 1491443712,
+      "driver_peak": 67985408,
+      "server_peak": 1423523840,
+      "tool_peak": 4243456,
+      "samples": 567,
+      "incomplete_samples": 0,
+      "energy_j": 934.3607290020001,
+      "host_busy_fraction": 0.6630065315915756,
+      "package_counter": {
+        "version": "3.3.3",
+        "backend": "windows_emi",
+        "channel": "RAPL_Package0_PKG",
+        "start": {
+          "energy_pWh": 152134091635555,
+          "time_100ns": 2344704313654,
+          "utc": 1797808107.365243,
+          "monotonic": 234479.7148185
+        },
+        "end": {
+          "energy_pWh": 152393636282500,
+          "time_100ns": 2345876500722,
+          "utc": 1797808224.583999,
+          "monotonic": 234596.9335737
+        },
+        "cpu_kWh": 0.000259544646945,
+        "joules": 934.3607290020001,
+        "counter_seconds": 117.21870679999999,
+        "watts": 7.971088868914225,
+        "measurement_seconds": 117.21875519998139
+      }
+    },
+    "decision": "insufficient_evidence",
+    "model_calls": 4,
+    "tool_attempts": 4,
+    "prompt_tokens": 3334,
+    "completion_tokens": 202,
+    "additional_count": 0,
+    "validation": {
+      "structural_validation": "PASS",
+      "factual_review": "pending",
+      "resolved": 32,
+      "emitted": 32,
+      "missing_tools": [],
+      "investigation_id": "c8a5f7fd643b4b26b57e0d12e074eed9"
+    }
+  },
+  {
+    "slot": "04A",
+    "case_id": "f243012eae06d7d94b7125d4de1e269f",
+    "session": "b6c7255a6660412db2f228be980f587f",
+    "status": "complete",
+    "resources": {
+      "seconds": 145.1057015999977,
+      "peak_bytes": 1398628352,
+      "driver_peak": 66846720,
+      "server_peak": 1331916800,
+      "tool_peak": 4243456,
+      "samples": 709,
+      "incomplete_samples": 0,
+      "energy_j": 1152.602442,
+      "host_busy_fraction": 0.5696134381393345,
+      "package_counter": {
+        "version": "3.3.3",
+        "backend": "windows_emi",
+        "channel": "RAPL_Package0_PKG",
+        "start": {
+          "energy_pWh": 152618868141388,
+          "time_100ns": 2346898792591,
+          "utc": 1797808326.8131742,
+          "monotonic": 234699.1627504
+        },
+        "end": {
+          "energy_pWh": 152939035486388,
+          "time_100ns": 2348349862757,
+          "utc": 1797808471.9201543,
+          "monotonic": 234844.269729
+        },
+        "cpu_kWh": 0.00032016734500000003,
+        "joules": 1152.602442,
+        "counter_seconds": 145.10701659999998,
+        "watts": 7.943119974530579,
+        "measurement_seconds": 145.10697860000073
+      }
+    },
+    "decision": "insufficient_evidence",
+    "model_calls": 4,
+    "tool_attempts": 4,
+    "prompt_tokens": 4972,
+    "completion_tokens": 229,
+    "additional_count": 0,
+    "validation": {
+      "structural_validation": "PASS",
+      "factual_review": "pending",
+      "resolved": 23,
+      "emitted": 23,
+      "missing_tools": [],
+      "investigation_id": "0431af127bf44bcabb48295c8a3dcb42"
+    }
+  },
+  {
+    "slot": "04B",
+    "case_id": "f243012eae06d7d94b7125d4de1e269f",
+    "session": "b6c7255a6660412db2f228be980f587f",
+    "status": "complete",
+    "resources": {
+      "seconds": 101.95562280001468,
+      "peak_bytes": 1402327040,
+      "driver_peak": 66641920,
+      "server_peak": 1335734272,
+      "tool_peak": 4243456,
+      "samples": 499,
+      "incomplete_samples": 0,
+      "energy_j": 807.9306039972001,
+      "host_busy_fraction": 0.5688017162120748,
+      "package_counter": {
+        "version": "3.3.3",
+        "backend": "windows_emi",
+        "channel": "RAPL_Package0_PKG",
+        "start": {
+          "energy_pWh": 152394227186111,
+          "time_100ns": 2345878404125,
+          "utc": 1797808224.7745395,
+          "monotonic": 234597.1241156
+        },
+        "end": {
+          "energy_pWh": 152618652353888,
+          "time_100ns": 2346897982520,
+          "utc": 1797808326.732147,
+          "monotonic": 234699.0817215
+        },
+        "cpu_kWh": 0.00022442516777700002,
+        "joules": 807.9306039972001,
+        "counter_seconds": 101.95783949999999,
+        "watts": 7.9241636342951365,
+        "measurement_seconds": 101.9576059000101
+      }
+    },
+    "decision": "insufficient_evidence",
+    "model_calls": 4,
+    "tool_attempts": 4,
+    "prompt_tokens": 3245,
+    "completion_tokens": 213,
+    "additional_count": 0,
+    "validation": {
+      "structural_validation": "PASS",
+      "factual_review": "pending",
+      "resolved": 31,
+      "emitted": 31,
+      "missing_tools": [],
+      "investigation_id": "a863f841be35440d92461ccddf300b18"
+    }
+  },
+  {
+    "slot": "05A",
+    "case_id": "8c30d59f29d2627798e26b1a098f14ba",
+    "session": "b6c7255a6660412db2f228be980f587f",
+    "status": "complete",
+    "resources": {
+      "seconds": 152.03195949998917,
+      "peak_bytes": 1392222208,
+      "driver_peak": 66846720,
+      "server_peak": 1325436928,
+      "tool_peak": 4243456,
+      "samples": 746,
+      "incomplete_samples": 0,
+      "energy_j": 1209.3115190004003,
+      "host_busy_fraction": 0.5913155190133608,
+      "package_counter": {
+        "version": "3.3.3",
+        "backend": "windows_emi",
+        "channel": "RAPL_Package0_PKG",
+        "start": {
+          "energy_pWh": 152939249138888,
+          "time_100ns": 2348350661841,
+          "utc": 1797808472.0000594,
+          "monotonic": 234844.3496345
+        },
+        "end": {
+          "energy_pWh": 153275169005277,
+          "time_100ns": 2349871000526,
+          "utc": 1797808624.033962,
+          "monotonic": 234996.3835364
+        },
+        "cpu_kWh": 0.00033591986638900005,
+        "joules": 1209.3115190004003,
+        "counter_seconds": 152.03386849999998,
+        "watts": 7.954224482556007,
+        "measurement_seconds": 152.03390190002392
+      }
+    },
+    "decision": "insufficient_evidence",
+    "model_calls": 4,
+    "tool_attempts": 4,
+    "prompt_tokens": 4941,
+    "completion_tokens": 235,
+    "additional_count": 0,
+    "validation": {
+      "structural_validation": "PASS",
+      "factual_review": "pending",
+      "resolved": 23,
+      "emitted": 23,
+      "missing_tools": [],
+      "investigation_id": "d9b4ca69cde0434a836041dd667ce791"
+    }
+  },
+  {
+    "slot": "05B",
+    "case_id": "8c30d59f29d2627798e26b1a098f14ba",
+    "session": "b6c7255a6660412db2f228be980f587f",
+    "status": "interrupted",
+    "resources": null
+  }
+]

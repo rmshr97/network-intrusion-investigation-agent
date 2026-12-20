@@ -1,0 +1,530 @@
+[
+  {
+    "id": "nist-false-positive",
+    "topic": "benign",
+    "publisher": "NIST CSRC",
+    "title": "False Positive",
+    "url": "https://csrc.nist.gov/glossary/term/false_positive",
+    "locator": "Definitions · NIST SP 800-86",
+    "excerpt": "Incorrectly classifying benign activity as malicious.",
+    "keywords": "normal alternative false alarm legitimate traffic benign",
+    "limitation": "An alert alone cannot rule out an ordinary workload.",
+    "checked": "2026-12-21",
+    "review": {
+      "fields": [
+        "proto",
+        "conn_state"
+      ],
+      "indicator": "Compare the observed state with the benign protocol reference.",
+      "alternative": "An approved application may produce uncommon connection states.",
+      "corroboration": "Check the intended application and an independent traffic observation before attributing intent."
+    }
+  },
+  {
+    "id": "rfc768",
+    "topic": "benign",
+    "publisher": "RFC Editor",
+    "title": "RFC 768 · User Datagram Protocol",
+    "url": "https://www.rfc-editor.org/rfc/rfc768.html",
+    "locator": "Introduction",
+    "excerpt": "The protocol is transaction oriented, and delivery and duplicate protection are not guaranteed.",
+    "keywords": "udp missing response one way packets benign alternative",
+    "limitation": "A missing response does not establish intent or packet loss.",
+    "checked": "2026-12-21",
+    "review": {
+      "fields": [
+        "proto",
+        "src_pkts",
+        "dst_pkts"
+      ],
+      "indicator": "Compare directional packet counts for UDP with the benign reference.",
+      "alternative": "A one-way telemetry sender can legitimately expect no reply.",
+      "corroboration": "Confirm expected application behaviour and capture completeness before concluding a response was missing."
+    }
+  },
+  {
+    "id": "rfc4732",
+    "topic": "benign",
+    "publisher": "RFC Editor",
+    "title": "RFC 4732 · Internet Denial-of-Service Considerations",
+    "url": "https://www.rfc-editor.org/rfc/rfc4732.html",
+    "locator": "Introduction · overload",
+    "excerpt": "However, it is also important to note that not all DoS problems are malicious.",
+    "keywords": "benign overload flash crowd traffic spike benign alternative availability",
+    "limitation": "A single record cannot establish a change in load.",
+    "checked": "2026-12-21",
+    "review": {
+      "fields": [
+        "src_bytes",
+        "dst_bytes",
+        "duration"
+      ],
+      "indicator": "Check whether data volume is unusual for this protocol.",
+      "alternative": "A popular event or scheduled transfer may produce heavy legitimate demand.",
+      "corroboration": "Check capacity, service health and the event schedule for the same period."
+    }
+  },
+  {
+    "id": "owasp-dos",
+    "topic": "denial_of_service",
+    "publisher": "OWASP Foundation",
+    "title": "Denial of Service",
+    "url": "https://owasp.org/www-community/attacks/Denial_of_Service",
+    "locator": "Description",
+    "excerpt": "The Denial of Service (DoS) attack is focused on making a resource (site, application, server) unavailable for the purpose it was designed.",
+    "keywords": "denial_of_service flood udp icmp traffic availability",
+    "limitation": "The observation contains no direct measure of service availability.",
+    "checked": "2026-12-21",
+    "review": {
+      "fields": [
+        "src_pkts",
+        "dst_pkts",
+        "conn_state"
+      ],
+      "indicator": "Compare packet asymmetry and state with the benign reference.",
+      "alternative": "A service outage can interrupt ordinary connections.",
+      "corroboration": "Confirm resource pressure, availability changes and their timing with service telemetry."
+    }
+  },
+  {
+    "id": "nist-ddos",
+    "topic": "denial_of_service",
+    "publisher": "NIST CSRC",
+    "title": "Distributed denial of service (DDoS)",
+    "url": "https://csrc.nist.gov/glossary/term/distributed_denial_of_service",
+    "locator": "Definitions · NISTIR 7711",
+    "excerpt": "A denial of service technique that uses numerous hosts to perform the attack.",
+    "keywords": "denial_of_service ddos distributed flood hosts",
+    "limitation": "The record cannot establish coordination across hosts.",
+    "checked": "2026-12-21",
+    "review": {
+      "fields": [
+        "proto",
+        "src_ip_bytes",
+        "dst_ip_bytes"
+      ],
+      "indicator": "Review network byte counts in both directions for the observed protocol.",
+      "alternative": "A large planned broadcast may draw many legitimate clients.",
+      "corroboration": "Confirm source diversity and concurrent service impact using independently timed records."
+    }
+  },
+  {
+    "id": "rfc4987",
+    "topic": "denial_of_service",
+    "publisher": "RFC Editor",
+    "title": "RFC 4987 · TCP SYN Flooding Attacks and Common Mitigations",
+    "url": "https://www.rfc-editor.org/rfc/rfc4987.html",
+    "locator": "Section 1 · Introduction",
+    "excerpt": "The SYN flooding attack is a denial-of-service method affecting hosts that run TCP server processes.",
+    "keywords": "tcp syn flood connections server",
+    "limitation": "The feature set does not expose a server backlog or a sequence of handshakes.",
+    "checked": "2026-12-21",
+    "review": {
+      "fields": [
+        "proto",
+        "conn_state",
+        "dst_pkts"
+      ],
+      "indicator": "For TCP, check for a non-established state and limited return traffic.",
+      "alternative": "Filtering or an unreachable service can interrupt connection setup.",
+      "corroboration": "Check handshake evidence and server backlog metrics before attributing resource exhaustion."
+    }
+  },
+  {
+    "id": "owasp-slow-http",
+    "topic": "denial_of_service",
+    "publisher": "OWASP Cheat Sheet Series",
+    "title": "Denial of Service Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html",
+    "locator": "Application attacks · slow HTTP",
+    "excerpt": "Slow HTTP attacks deliver HTTP requests very slow and fragmented, one at a time.",
+    "keywords": "slowloris slow http duration application resource",
+    "limitation": "Duration alone cannot identify a slow HTTP attack.",
+    "checked": "2026-12-21",
+    "review": {
+      "fields": [
+        "duration",
+        "http_trans_depth",
+        "src_bytes"
+      ],
+      "indicator": "Review duration and request-side bytes together with HTTP transaction depth.",
+      "alternative": "A slow client or lossy connection may prolong an exchange.",
+      "corroboration": "Check request completion times and simultaneous server resource use."
+    }
+  },
+  {
+    "id": "nist-port-scanning",
+    "topic": "probe",
+    "publisher": "NIST CSRC",
+    "title": "Port scanning",
+    "url": "https://csrc.nist.gov/glossary/term/port_scanning",
+    "locator": "Definitions · NIST SP 800-82r3",
+    "excerpt": "Using a program to remotely determine which ports on a system are open (e.g., whether systems allow connections through those ports).",
+    "keywords": "probe portscan tcp udp service discovery reconnaissance",
+    "limitation": "The allowlist excludes ports and cannot establish a scan sequence.",
+    "checked": "2026-12-21",
+    "review": {
+      "fields": [
+        "proto",
+        "conn_state",
+        "dst_pkts"
+      ],
+      "indicator": "Compare connection state and return packets against benign traffic.",
+      "alternative": "Routine availability checks may contact closed services.",
+      "corroboration": "Confirm the pattern across destinations and ports and check approved monitoring schedules."
+    }
+  },
+  {
+    "id": "rfc4949",
+    "topic": "probe",
+    "publisher": "RFC Editor",
+    "title": "RFC 4949 · Internet Security Glossary, Version 2",
+    "url": "https://www.rfc-editor.org/rfc/rfc4949.html",
+    "locator": "Glossary entry · probe (verb)",
+    "excerpt": "A technique that attempts to access a system to learn something about the system.",
+    "keywords": "probe reconnaissance os fingerprinting discovery",
+    "limitation": "A connection state alone does not establish reconnaissance.",
+    "checked": "2026-12-21",
+    "review": {
+      "fields": [
+        "conn_state",
+        "src_pkts",
+        "dst_pkts"
+      ],
+      "indicator": "Check whether a short exchange differs from ordinary protocol traffic.",
+      "alternative": "An authorised inventory process can generate brief exchanges.",
+      "corroboration": "Verify the initiating process and whether the activity was authorised."
+    }
+  },
+  {
+    "id": "owasp-auth",
+    "topic": "bruteforce",
+    "publisher": "OWASP Cheat Sheet Series",
+    "title": "Authentication Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+    "locator": "Protect Against Automated Attacks · Brute Force",
+    "excerpt": "Testing multiple passwords from a dictionary or other source against a single account.",
+    "keywords": "bruteforce brute force password guessing ssh ftp authentication login",
+    "limitation": "The record lacks credentials, user identity and login outcomes.",
+    "checked": "2026-12-21",
+    "review": {
+      "fields": [
+        "conn_state",
+        "src_bytes",
+        "dst_bytes"
+      ],
+      "indicator": "Check the connection outcome and whether application data flowed.",
+      "alternative": "A client using expired credentials may retry automatically.",
+      "corroboration": "Verify authentication outcomes and account history with service logs."
+    }
+  },
+  {
+    "id": "owasp-logging",
+    "topic": "bruteforce",
+    "publisher": "OWASP Cheat Sheet Series",
+    "title": "Logging Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    "locator": "Authentication successes and failures",
+    "excerpt": "Failed authentication attempts provide critical early indicators of credential‑based attacks such as brute‑force, credential‑stuffing, and password‑spraying.",
+    "keywords": "bruteforce brute force failed login authentication logs",
+    "limitation": "A connection failure is not necessarily an authentication failure.",
+    "checked": "2026-12-21",
+    "review": {
+      "fields": [
+        "proto",
+        "conn_state"
+      ],
+      "indicator": "Distinguish a transport failure from evidence of an application login.",
+      "alternative": "A configuration change can cause repeated failures.",
+      "corroboration": "Correlate authentication events and authorised account changes with the relevant host and time."
+    }
+  },
+  {
+    "id": "owasp-sql",
+    "topic": "web",
+    "publisher": "OWASP Foundation",
+    "title": "SQL Injection",
+    "url": "https://owasp.org/www-community/attacks/SQL_Injection",
+    "locator": "Overview",
+    "excerpt": "A SQL injection attack consists of insertion or “injection” of a SQL query via the input data from the client to the application.",
+    "keywords": "web http sql_injection sqli database input",
+    "limitation": "HTTP metadata alone cannot establish SQL content or execution.",
+    "checked": "2026-12-21",
+    "review": {
+      "fields": [
+        "http_status_error",
+        "http_trans_depth"
+      ],
+      "indicator": "Review the error flag alongside the recorded HTTP transaction depth.",
+      "alternative": "Malformed legitimate input can trigger an application error.",
+      "corroboration": "Check sanitised request, application and database logs for related input and impact."
+    }
+  },
+  {
+    "id": "owasp-forced-browsing",
+    "topic": "web",
+    "publisher": "OWASP Foundation",
+    "title": "Forced browsing",
+    "url": "https://owasp.org/www-community/attacks/Forced_browsing",
+    "locator": "Description · first paragraph",
+    "excerpt": "Forced browsing is an attack where the aim is to enumerate and access resources that are not referenced by the application, but are still accessible.",
+    "keywords": "web http directory enumeration resource requests dir_bruteforce",
+    "limitation": "One record cannot identify a sequence of requested paths.",
+    "checked": "2026-12-21",
+    "review": {
+      "fields": [
+        "is_GET_mthd",
+        "http_status_error"
+      ],
+      "indicator": "Consider whether the method and error flag are consistent with a missing resource.",
+      "alternative": "Broken links or an approved crawler can cause requests for unavailable resources.",
+      "corroboration": "Review server path and response histories and authorised crawler activity."
+    }
+  },
+  {
+    "id": "owasp-xss",
+    "topic": "web",
+    "publisher": "OWASP Foundation",
+    "title": "Cross Site Scripting (XSS)",
+    "url": "https://owasp.org/www-community/attacks/xss/",
+    "locator": "Overview",
+    "excerpt": "Cross-Site Scripting (XSS) attacks are a type of injection, in which malicious scripts are injected into otherwise benign and trusted websites.",
+    "keywords": "web http xss cross site scripting script",
+    "limitation": "A status flag cannot demonstrate browser execution.",
+    "checked": "2026-12-21",
+    "review": {
+      "fields": [
+        "http_status_error",
+        "is_GET_mthd"
+      ],
+      "indicator": "Check the recorded method and error flag without inferring script content.",
+      "alternative": "Normal page rendering or a client error can produce similar metadata.",
+      "corroboration": "Review sanitised application and browser evidence of actual content and its handling."
+    }
+  },
+  {
+    "id": "mitre-t1498",
+    "topic": "denial_of_service",
+    "publisher": "MITRE ATT&CK",
+    "title": "Network Denial of Service",
+    "url": "https://attack.mitre.org/techniques/T1498/",
+    "locator": "Description",
+    "excerpt": "Network DoS can be performed by exhausting the network bandwidth services rely on.",
+    "keywords": "network denial availability congestion traffic overload bytes bandwidth",
+    "limitation": "A per-flow byte count cannot establish link saturation or disruption.",
+    "checked": "2026-12-21",
+    "attack": {
+      "technique": "T1498",
+      "name": "Network Denial of Service",
+      "technique_url": "https://attack.mitre.org/techniques/T1498/",
+      "source_version": "1.2"
+    },
+    "review": {
+      "fields": [
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "src_pkts",
+        "dst_pkts"
+      ],
+      "indicator": "Compare byte and packet volumes with benign traffic for the same protocol.",
+      "alternative": "A scheduled backup or flash crowd may consume substantial bandwidth.",
+      "corroboration": "Check time-aligned link utilisation, loss and service health against a baseline."
+    }
+  },
+  {
+    "id": "mitre-t1498-001",
+    "topic": "denial_of_service",
+    "publisher": "MITRE ATT&CK",
+    "title": "Direct Network Flood",
+    "url": "https://attack.mitre.org/techniques/T1498/001/",
+    "locator": "Description · transport protocols",
+    "excerpt": "Stateless protocols such as UDP or ICMP are commonly used but stateful protocols such as TCP can be used as well.",
+    "keywords": "direct flood flooding udp icmp tcp syn ack traffic volume packets",
+    "limitation": "The protocol does not establish flooding. TCP flags, packet timing and source counts are unavailable.",
+    "checked": "2026-12-21",
+    "attack": {
+      "technique": "T1498.001",
+      "name": "Direct Network Flood",
+      "technique_url": "https://attack.mitre.org/techniques/T1498/001/",
+      "source_version": "1.4"
+    },
+    "review": {
+      "fields": [
+        "proto",
+        "src_pkts",
+        "dst_pkts",
+        "conn_state"
+      ],
+      "indicator": "Check the protocol and whether packet counts are unusually asymmetric relative to benign traffic.",
+      "alternative": "ICMP health checks, UDP telemetry or a TCP retry can produce asymmetry.",
+      "corroboration": "Verify aggregate packet rates, protocol details and observable impact using independent time-series and service data."
+    }
+  },
+  {
+    "id": "mitre-t1046",
+    "topic": "probe",
+    "publisher": "MITRE ATT&CK",
+    "title": "Behavioral Detection Strategy for Network Service Discovery Across Platforms",
+    "url": "https://attack.mitre.org/detectionstrategies/DET0376/",
+    "locator": "DET0376 · Behavioral Detection Strategy for Network Service Discovery Across Platforms · AN1057",
+    "excerpt": "Detects processes performing network enumeration (e.g., port scans, service probing) by correlating process creation, socket connections, and sequential destination IP probing within a time window.",
+    "keywords": "service discovery port scanning portscan tcp udp probe reconnaissance connection state",
+    "limitation": "A single record omits ports, addresses, process identity and event times. It cannot establish a discovery sequence.",
+    "checked": "2026-12-21",
+    "attack": {
+      "technique": "T1046",
+      "name": "Network Service Discovery",
+      "technique_url": "https://attack.mitre.org/techniques/T1046/",
+      "source_version": "1.0"
+    },
+    "review": {
+      "fields": [
+        "proto",
+        "conn_state",
+        "src_pkts",
+        "dst_pkts"
+      ],
+      "indicator": "Review short or rejected exchanges against the matching protocol reference.",
+      "alternative": "An approved inventory scan or service monitor may look similar.",
+      "corroboration": "Check timed connection histories across services, initiating process and authorised maintenance records."
+    }
+  },
+  {
+    "id": "mitre-t1595",
+    "topic": "probe",
+    "publisher": "MITRE ATT&CK",
+    "title": "Active Scanning",
+    "url": "https://attack.mitre.org/techniques/T1595/",
+    "locator": "Description",
+    "excerpt": "Adversaries may execute active reconnaissance scans to gather information that can be used during targeting.",
+    "keywords": "active scanning reconnaissance discovery probes fingerprinting icmp connection attempts",
+    "limitation": "An isolated response does not distinguish reconnaissance from routine testing or establish an external vantage point.",
+    "checked": "2026-12-21",
+    "attack": {
+      "technique": "T1595",
+      "name": "Active Scanning",
+      "technique_url": "https://attack.mitre.org/techniques/T1595/",
+      "source_version": "1.0"
+    },
+    "review": {
+      "fields": [
+        "proto",
+        "conn_state",
+        "dst_bytes"
+      ],
+      "indicator": "Check how much response data followed the observed connection attempt.",
+      "alternative": "Authorised security auditing or uptime monitoring may elicit similar responses.",
+      "corroboration": "Verify patterns across timed perimeter events, network boundaries and approved assessment schedules."
+    }
+  },
+  {
+    "id": "mitre-t1110",
+    "topic": "bruteforce",
+    "publisher": "MITRE ATT&CK",
+    "title": "Brute Force",
+    "url": "https://attack.mitre.org/techniques/T1110/",
+    "locator": "Detection Strategy · DET0463 · AN1276",
+    "excerpt": "Multiple authentication failures for valid or invalid users followed by success from same IP/user",
+    "keywords": "brute force bruteforce authentication password guessing ssh ftp failed logins",
+    "limitation": "Transport rejection does not mean authentication failed. No account, login outcome or service identity is available.",
+    "checked": "2026-12-21",
+    "attack": {
+      "technique": "T1110",
+      "name": "Brute Force",
+      "technique_url": "https://attack.mitre.org/techniques/T1110/",
+      "source_version": "2.8"
+    },
+    "review": {
+      "fields": [
+        "conn_state",
+        "src_bytes",
+        "dst_bytes",
+        "duration"
+      ],
+      "indicator": "Check whether a session exchanged data and whether the connection state is unusual.",
+      "alternative": "An expired service password or client misconfiguration can cause repeated retries.",
+      "corroboration": "Check service-specific authentication logs for outcomes linked to accounts and times. Confirm whether retries were authorised."
+    }
+  },
+  {
+    "id": "mitre-t1190",
+    "topic": "web",
+    "publisher": "MITRE ATT&CK",
+    "title": "Exploit Public-Facing Application",
+    "url": "https://attack.mitre.org/techniques/T1190/",
+    "locator": "Description",
+    "excerpt": "Adversaries may attempt to exploit a weakness in an Internet-facing host or system to initially access a network.",
+    "keywords": "web application http errors sql injection xss public facing service exposure",
+    "limitation": "The flow cannot establish public exposure, an exploit payload, a vulnerable application or successful access.",
+    "checked": "2026-12-21",
+    "attack": {
+      "technique": "T1190",
+      "name": "Exploit Public-Facing Application",
+      "technique_url": "https://attack.mitre.org/techniques/T1190/",
+      "source_version": "2.8"
+    },
+    "review": {
+      "fields": [
+        "http_status_error",
+        "is_GET_mthd",
+        "http_trans_depth",
+        "files_total_bytes"
+      ],
+      "indicator": "Check HTTP error, method and transfer indicators together without inferring request contents.",
+      "alternative": "A broken client, release change or routine invalid request can trigger errors.",
+      "corroboration": "Verify exposure and correlate sanitised request details with independent application logs and host-side effects."
+    }
+  },
+  {
+    "id": "mitre-t1499-002",
+    "topic": "web",
+    "publisher": "MITRE ATT&CK",
+    "title": "Service Exhaustion Flood",
+    "url": "https://attack.mitre.org/techniques/T1499/002/",
+    "locator": "Detection Strategy · DET0173 · AN0490",
+    "excerpt": "Excessive inbound HTTP or TLS connections to services such as Apache or Nginx, causing worker thread exhaustion or segmentation faults.",
+    "keywords": "http flood web slowloris slow requests service exhaustion denial of service",
+    "limitation": "The record does not show concurrent connections, request timing or server worker utilisation.",
+    "checked": "2026-12-21",
+    "attack": {
+      "technique": "T1499.002",
+      "name": "Service Exhaustion Flood",
+      "technique_url": "https://attack.mitre.org/techniques/T1499/002/",
+      "source_version": "1.4"
+    },
+    "review": {
+      "fields": [
+        "http_trans_depth",
+        "duration",
+        "src_bytes",
+        "dst_bytes"
+      ],
+      "indicator": "Compare HTTP transaction depth, duration and response volume with training references.",
+      "alternative": "Legitimate high demand or slow clients may affect service capacity.",
+      "corroboration": "Check concurrent request counts, server worker saturation and latency over the same interval."
+    }
+  },
+  {
+    "id": "rfc9293",
+    "topic": "probe",
+    "publisher": "RFC Editor",
+    "title": "RFC 9293 · Transmission Control Protocol (TCP)",
+    "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+    "locator": "Security considerations · TCP implementation fingerprinting",
+    "excerpt": "There are also methods of \"fingerprinting\" that can be used to infer the host TCP implementation (operating system) version or platform information.",
+    "keywords": "os fingerprinting operating system discovery tcp implementation network probe",
+    "limitation": "The feature set lacks packet headers and TCP options. Neither an OS version nor an attempt to identify one is established.",
+    "checked": "2026-12-21",
+    "review": {
+      "fields": [
+        "proto",
+        "conn_state",
+        "src_pkts",
+        "dst_pkts"
+      ],
+      "indicator": "For TCP, examine whether the exchange was brief and how the connection ended.",
+      "alternative": "Ordinary connection negotiation or authorised asset inventory can yield similar summaries.",
+      "corroboration": "Check authorised asset inventory and independently recorded packet-level observations before inferring host profiling."
+    }
+  }
+]

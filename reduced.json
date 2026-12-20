@@ -1,0 +1,15 @@
+{
+  "scope": "stage13-curtailed-v1",
+  "reason": "Computational and submission-time constraints",
+  "required_cases": 20,
+  "scheduled_cases": 40,
+  "attempted_cases": 5,
+  "interrupted": ["01A", "05B"],
+  "complete_pairs": ["02", "03", "04"],
+  "benchmark_id": "88d7332a05da13ecbc987800cacedd4737ccbded180dcb68cc6a92e06648eb80",
+  "ordered_slot_receipts": "0a6ffd9ee4a6bf3cb1c51bf658bca214a175dd36c3dd918a5a2d9b648dacf008",
+  "session_receipts": {
+    "fa6734247fe7409e904baa5490f87e70": "848817bd0874c00470b348244462cbde5815b66ae6d811d8e9b213ed5df9bea0",
+    "b6c7255a6660412db2f228be980f587f": "168fe17a24d853069ac40244930902f4d9b118d28ef16e046ea44dd93242d4e4"
+  }
+}

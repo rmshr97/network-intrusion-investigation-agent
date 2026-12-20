@@ -1,0 +1,297 @@
+{
+  "investigation_id": "d86c47801c374a979e07dec3aaef2f1d",
+  "case_id": "261136e1937161f46b7a56787fbba087",
+  "status": "complete",
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "undetermined",
+  "severity_scope": "Review priority only. Service impact is unverified.",
+  "findings": [
+    {
+      "claim_id": "C01",
+      "kind": "observation",
+      "finding": "duration = 11.059204 (dataset duration units (time unit unverified)). Benign tcp reference (n=45436), within p05 to p95, median 16.5173, difference -5.45806.",
+      "evidence_ids": [
+        "OBS-04213d5501a3ee6c58125711"
+      ],
+      "passage_ids": []
+    },
+    {
+      "claim_id": "C02",
+      "kind": "observation",
+      "finding": "src_bytes = 0.0 (bytes). Benign tcp reference (n=45436), within p05 to p95, median 45000, difference -45000.",
+      "evidence_ids": [
+        "OBS-04213d5501a3ee6c58125711"
+      ],
+      "passage_ids": []
+    },
+    {
+      "claim_id": "C03",
+      "kind": "observation",
+      "finding": "dst_bytes = 0.0 (bytes). Benign tcp reference (n=45436), within p05 to p95, median 1.41757e+06, difference -1.41757e+06.",
+      "evidence_ids": [
+        "OBS-04213d5501a3ee6c58125711"
+      ],
+      "passage_ids": []
+    },
+    {
+      "claim_id": "C04",
+      "kind": "observation",
+      "finding": "src_pkts = 8.0 (packets). Benign tcp reference (n=45436), within p05 to p95, median 795, difference -787.",
+      "evidence_ids": [
+        "OBS-04213d5501a3ee6c58125711"
+      ],
+      "passage_ids": []
+    },
+    {
+      "claim_id": "C05",
+      "kind": "observation",
+      "finding": "dst_pkts = 14.0 (packets). Benign tcp reference (n=45436), within p05 to p95, median 1702, difference -1688.",
+      "evidence_ids": [
+        "OBS-04213d5501a3ee6c58125711"
+      ],
+      "passage_ids": []
+    },
+    {
+      "claim_id": "C06",
+      "kind": "observation",
+      "finding": "src_ip_bytes = 416.0 (bytes). Benign tcp reference (n=45436), within p05 to p95, median 122968, difference -122552.",
+      "evidence_ids": [
+        "OBS-04213d5501a3ee6c58125711"
+      ],
+      "passage_ids": []
+    },
+    {
+      "claim_id": "C07",
+      "kind": "observation",
+      "finding": "dst_ip_bytes = 728.0 (bytes). Benign tcp reference (n=45436), within p05 to p95, median 2.90754e+06, difference -2.90681e+06.",
+      "evidence_ids": [
+        "OBS-04213d5501a3ee6c58125711"
+      ],
+      "passage_ids": []
+    },
+    {
+      "claim_id": "C08",
+      "kind": "observation",
+      "finding": "http_trans_depth = 0.0 (transaction depth). Benign tcp reference (n=45436), within p05 to p95, median 42, difference -42.",
+      "evidence_ids": [
+        "OBS-04213d5501a3ee6c58125711"
+      ],
+      "passage_ids": []
+    },
+    {
+      "claim_id": "C09",
+      "kind": "observation",
+      "finding": "files_total_bytes = 0.0 (bytes). Benign tcp reference (n=45436), within p05 to p95, median 7229, difference -7229.",
+      "evidence_ids": [
+        "OBS-04213d5501a3ee6c58125711"
+      ],
+      "passage_ids": []
+    },
+    {
+      "claim_id": "C10",
+      "kind": "observation",
+      "finding": "is_GET_mthd = 0.0 (indicator). Benign tcp reference (n=45436), within p05 to p95, median 1, difference -1.",
+      "evidence_ids": [
+        "OBS-04213d5501a3ee6c58125711"
+      ],
+      "passage_ids": []
+    },
+    {
+      "claim_id": "C11",
+      "kind": "observation",
+      "finding": "http_status_error = 0.0 (indicator). Benign tcp reference (n=45436), within p05 to p95, median 0, difference +0.",
+      "evidence_ids": [
+        "OBS-04213d5501a3ee6c58125711"
+      ],
+      "passage_ids": []
+    },
+    {
+      "claim_id": "C12",
+      "kind": "observation",
+      "finding": "is_file_transfered = 0.0 (indicator). Benign tcp reference (n=45436), within p05 to p95, median 1, difference -1.",
+      "evidence_ids": [
+        "OBS-04213d5501a3ee6c58125711"
+      ],
+      "passage_ids": []
+    },
+    {
+      "claim_id": "C13",
+      "kind": "observation",
+      "finding": "proto = tcp (category). Benign global reference (n=61446), observed, frequency 73.945%.",
+      "evidence_ids": [
+        "OBS-04213d5501a3ee6c58125711"
+      ],
+      "passage_ids": []
+    },
+    {
+      "claim_id": "C14",
+      "kind": "observation",
+      "finding": "conn_state = S1 (category). Benign tcp reference (n=45436), observed, frequency 2.894%.",
+      "evidence_ids": [
+        "OBS-04213d5501a3ee6c58125711"
+      ],
+      "passage_ids": []
+    },
+    {
+      "claim_id": "C15",
+      "kind": "prediction",
+      "finding": "Preliminary RF winner denial_of_service at 0.503762. Aggregate attack score 0.529383, supplementary sigmoid 0.936799, vote disagreement 0.380. These quantities describe one detector.",
+      "evidence_ids": [
+        "DET-760c7faba6e291943c4891de"
+      ],
+      "passage_ids": []
+    },
+    {
+      "claim_id": "C16",
+      "kind": "attribution",
+      "finding": "Raw denial_of_service score, baseline 0.599272, signed extremes duration (observed 11.059204) -0.126577, dst_bytes (observed 0.0) +0.0482609. Positive contributions support this score and negative ones oppose it. Feature attribution cannot establish causation.",
+      "evidence_ids": [
+        "EXP-ff8bc314455adecd7b534e2f",
+        "DET-760c7faba6e291943c4891de"
+      ],
+      "passage_ids": []
+    },
+    {
+      "claim_id": "C17",
+      "kind": "knowledge",
+      "finding": "Service Exhaustion Flood. Review guidance from the local corpus. Compare HTTP transaction depth, duration and response volume with training references. The record does not show concurrent connections, request timing or server worker utilisation.",
+      "evidence_ids": [
+        "KNW-b4e6198c4a6f6b9824ec4cd5"
+      ],
+      "passage_ids": [
+        "mitre-t1499-002-5b0ace2e605d32b3"
+      ]
+    },
+    {
+      "claim_id": "C18",
+      "kind": "knowledge",
+      "finding": "Denial of Service Cheat Sheet. Review guidance from the local corpus. Review duration and request-side bytes together with HTTP transaction depth. Duration alone cannot identify a slow HTTP attack.",
+      "evidence_ids": [
+        "KNW-b4e6198c4a6f6b9824ec4cd5"
+      ],
+      "passage_ids": [
+        "owasp-slow-http-ffb403f0c08b53a7"
+      ]
+    },
+    {
+      "claim_id": "C19",
+      "kind": "knowledge",
+      "finding": "Exploit Public-Facing Application. Review guidance from the local corpus. Check HTTP error, method and transfer indicators together without inferring request contents. The flow cannot establish public exposure, an exploit payload, a vulnerable application or successful access.",
+      "evidence_ids": [
+        "KNW-b4e6198c4a6f6b9824ec4cd5"
+      ],
+      "passage_ids": [
+        "mitre-t1190-ecd61d82e0a98c6f"
+      ]
+    },
+    {
+      "claim_id": "C20",
+      "kind": "knowledge",
+      "finding": "SQL Injection. Review guidance from the local corpus. Review the error flag alongside the recorded HTTP transaction depth. HTTP metadata alone cannot establish SQL content or execution.",
+      "evidence_ids": [
+        "KNW-b4e6198c4a6f6b9824ec4cd5"
+      ],
+      "passage_ids": [
+        "owasp-sql-07ae10afe438e328"
+      ]
+    },
+    {
+      "claim_id": "C21",
+      "kind": "knowledge",
+      "finding": "Distributed denial of service (DDoS). Review guidance from the local corpus. Review network byte counts in both directions for the observed protocol. The record cannot establish coordination across hosts.",
+      "evidence_ids": [
+        "KNW-b4e6198c4a6f6b9824ec4cd5"
+      ],
+      "passage_ids": [
+        "nist-ddos-788078c636fd01c0"
+      ]
+    },
+    {
+      "claim_id": "C22",
+      "kind": "inference",
+      "finding": "The investigation ended without an endorsed, corroborated conclusion. Stop reason unresolved evidence. No directly relevant guidance for denial_of_service.",
+      "evidence_ids": [
+        "OBS-04213d5501a3ee6c58125711",
+        "KNW-b4e6198c4a6f6b9824ec4cd5",
+        "DET-760c7faba6e291943c4891de",
+        "EXP-ff8bc314455adecd7b534e2f"
+      ],
+      "passage_ids": []
+    }
+  ],
+  "justification": "The investigation ended without an endorsed, corroborated conclusion. Stop reason unresolved evidence. No directly relevant guidance for denial_of_service.",
+  "citations": [
+    {
+      "passage_id": "mitre-t1499-002-5b0ace2e605d32b3",
+      "source_id": "mitre-t1499-002",
+      "title": "Service Exhaustion Flood",
+      "url": "https://attack.mitre.org/techniques/T1499/002/",
+      "locator": "Detection Strategy · DET0173 · AN0490",
+      "evidence_id": "KNW-b4e6198c4a6f6b9824ec4cd5"
+    },
+    {
+      "passage_id": "owasp-slow-http-ffb403f0c08b53a7",
+      "source_id": "owasp-slow-http",
+      "title": "Denial of Service Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html",
+      "locator": "Application attacks · slow HTTP",
+      "evidence_id": "KNW-b4e6198c4a6f6b9824ec4cd5"
+    },
+    {
+      "passage_id": "mitre-t1190-ecd61d82e0a98c6f",
+      "source_id": "mitre-t1190",
+      "title": "Exploit Public-Facing Application",
+      "url": "https://attack.mitre.org/techniques/T1190/",
+      "locator": "Description",
+      "evidence_id": "KNW-b4e6198c4a6f6b9824ec4cd5"
+    },
+    {
+      "passage_id": "owasp-sql-07ae10afe438e328",
+      "source_id": "owasp-sql",
+      "title": "SQL Injection",
+      "url": "https://owasp.org/www-community/attacks/SQL_Injection",
+      "locator": "Overview",
+      "evidence_id": "KNW-b4e6198c4a6f6b9824ec4cd5"
+    },
+    {
+      "passage_id": "nist-ddos-788078c636fd01c0",
+      "source_id": "nist-ddos",
+      "title": "Distributed denial of service (DDoS)",
+      "url": "https://csrc.nist.gov/glossary/term/distributed_denial_of_service",
+      "locator": "Definitions · NISTIR 7711",
+      "evidence_id": "KNW-b4e6198c4a6f6b9824ec4cd5"
+    }
+  ],
+  "detector": {
+    "raw_five_way": {
+      "winner": "denial_of_service",
+      "scores": {
+        "benign": 0.4706165187017495,
+        "denial_of_service": 0.5037622283700882,
+        "probe": 0.0031107822775211123,
+        "bruteforce": 0.01856116667304135,
+        "web": 0.003949303977599978
+      }
+    },
+    "same_rf_binary": {
+      "raw_attack": 0.5293834812982505,
+      "supplementary_sigmoid": 0.9367985710060049
+    },
+    "diagnostic_tree_disagreement": 0.38,
+    "model_id": "rf-00f4367e59de22ca43c75434",
+    "freeze_id": "freeze-aa10fa1c79d376a0e80c6936"
+  },
+  "alternative_explanations": [
+    "A legitimate bulk transfer or transient demand could raise traffic volume."
+  ],
+  "limitations": [
+    "No directly relevant guidance for denial_of_service",
+    "Observed pattern does not distinguish the competing explanation",
+    "One scenario-labelled network record cannot establish intent. Duration units are unverified.",
+    "A retrieved passage offers context. Neither attribution nor a citation proves an attack.",
+    "Sustained rate, coordination and service impact require independent telemetry.",
+    "Observations in tension with the preliminary class include src_pkts, dst_pkts, src_ip_bytes, dst_ip_bytes."
+  ],
+  "response": "Withhold classification. Seek missing evidence and request analyst review before intervention."
+}
