@@ -316,7 +316,6 @@ checkpoints/
 *.tar
 *.gz
 *.pcap*
-*.mp4
 *.mkv
 *.mov
 

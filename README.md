@@ -1,6 +1,6 @@
 # Metacognitive Regulation of Computational Resources in Evidence-Based Network Intrusion Investigation
 
-[Research report (PDF)](output/pdf/REPORT.pdf) · [Markdown report](REPORT.md) · [Published evidence](submission/README.md) · [Recorded demonstration](DEMO.md)
+[Research report (PDF)](output/pdf/REPORT.pdf) · [Markdown report](REPORT.md) · [Published evidence](submission/README.md) · [Demonstration video (03B)](NetsLab-Investigation-03B-Live-OBS-Uncut.mp4) · [Evidence replay (02B)](DEMO.md)
 
 This study compares two ways of presenting security evidence to a local language model. Baseline A exposes standard tool responses. Adaptive B uses progressive disclosure and tracks missing evidence, contradictions and competing explanations. Both use the same five-class Random Forest (RF), traffic reference, TreeSHAP implementation, offline BM25 corpus and resource limits. The controller can endorse the preliminary RF classification or abstain.
 
@@ -12,11 +12,11 @@ The [frozen research design](heldout/design.json) specifies the hypotheses and e
 
 | Hypothesis | Evaluation | Finding |
 |---|---|---|
-| **H2 · Energy and quality (primary)** | Does progressive disclosure reduce mean CPU package energy per attempted investigation while preserving detection and justification quality? | **Inconclusive.** On three complete pairs, mean energy fell from 1,179.86 J to 856.46 J (27.41%). All eight completed investigations abstained. Two attempts were interrupted. |
-| **H3 · Additional evidence requests** | Does adaptive B request additional evidence more often on RF errors than on correct RF predictions? | **Inconclusive.** None of the eight completed investigations offered an eligible follow-up. Neither policy requested additional evidence. The interrupted request histories are unknown. |
-| **H1 · Tree disagreement and RF error (secondary)** | Does RF error increase as trees disagree more? | **No consistent support.** Held-out error was 1.26%, 24.76% and 21.63% across increasing disagreement bands. Error-ranking AUROC was 0.4612 by record and 0.4953 with equal component weight. |
+| **H1 · Detector error (secondary)** | Does RF error increase as trees disagree more? | **No consistent support.** Held-out error was 1.26%, 24.76% and 21.63% across increasing disagreement bands. Error-ranking AUROC was 0.4612 by record and 0.4953 with equal component weight. |
+| **H2 · Computational efficiency and investigation quality (primary)** | Does progressive disclosure reduce mean CPU package energy per attempted investigation while preserving detection and justification quality? | **Inconclusive.** On three complete pairs, mean energy fell from 1,179.86 J to 856.46 J (27.41%). All eight completed investigations abstained. Two attempts were interrupted. |
+| **H3 · Adaptive allocation of effort (secondary)** | Does adaptive B request additional evidence more often on RF errors than on correct RF predictions? | **Inconclusive.** None of the eight completed investigations offered an eligible follow-up. Neither policy requested additional evidence. The interrupted request histories are unknown. |
 
-The [verified reduced scores](submission/results/scores.json) cover all ten attempts for quality, three complete pairs for energy and 213,679 records for H1. The [attempt outcomes](submission/results/decisions.json) distinguish interruptions from abstentions. Both policies had zero decision coverage. The human factual audit remains incomplete, so unsupported-claim rates are unknown. Validation motivated the secondary status of H1. Evidence sufficiency, contradictions and competing explanations guide escalation.
+The [verified reduced scores](submission/results/scores.json) cover 213,679 records for H1, all ten agent attempts for quality and three complete pairs for energy. The [attempt outcomes](submission/results/decisions.json) distinguish interruptions from abstentions. Both policies had zero decision coverage. The human factual audit remains incomplete, so unsupported-claim rates are unknown. Validation motivated the secondary status of H1. Evidence sufficiency, contradictions and competing explanations guide escalation.
 
 ### Controlled explanation outage
 

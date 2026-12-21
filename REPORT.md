@@ -1,65 +1,83 @@
 # Metacognitive Regulation of Computational Resources in Evidence-Based Network Intrusion Investigation
 
-**Rahul Mishra · NetsLab-5GORAN-IDD · December 2026**<br>
-[Project repository](https://github.com/rmshr97/network-intrusion-investigation-agent) · [Recorded investigation](https://github.com/rmshr97/network-intrusion-investigation-agent/tree/main/submission/02B)
+**Rahul Mishra · December 2026**<br>
+[Repository](https://github.com/rmshr97/network-intrusion-investigation-agent) · [Demonstration video (03B)](https://github.com/rmshr97/network-intrusion-investigation-agent/blob/main/NetsLab-Investigation-03B-Live-OBS-Uncut.mp4) · [Evidence trace (02B)](https://github.com/rmshr97/network-intrusion-investigation-agent/tree/main/submission/02B)
 
-**Abstract.** We compared two local investigation policies using the same Random Forest (RF), which achieved 77.98% accuracy and 67.71% macro F1 on 213,679 held-out records. Five cases reached evaluation, below the minimum of 20. Adaptive B used 27.41% less CPU package energy than baseline A on three complete pairs. All eight completed investigations abstained. None offered an opportunity for further evidence requests. A separate explanation outage triggered an incomplete report without attribution claims. Decision quality remains unresolved.
+**Abstract.** Evidence-based network intrusion investigation requires balancing the acquisition of sufficient evidence against computational cost. This study investigates whether metacognitive monitoring can improve this balance in a lightweight, locally executed AI agent. The proposed system integrates Random Forest classification, traffic inspection, SHAP-based explanation and security knowledge retrieval, comparing conventional and adaptive evidence-disclosure policies on the NetsLab-5GORAN-IDD dataset. The detector achieved 77.98% accuracy and 67.71% macro F1 on 213,679 held-out records. Across three pairs with complete energy measurements, the adaptive policy consumed 27.41% less CPU package energy. However, all eight completed investigations abstained, preventing meaningful conclusions about decision-quality preservation. The findings demonstrate preliminary resource savings while highlighting the challenges of evidence sufficiency and uncertainty assessment.
 
-### 1 · Question and hypotheses
+## 1. Introduction
 
-A flow can resemble an attack for legitimate reasons. We treated investigation as a sequence of decisions about what evidence to obtain and when to withhold judgement. Here metacognition means explicit monitoring of gaps, contradictions and remaining resources [4–6].
+A burst of traffic can reflect a denial-of-service attack or a legitimate surge in demand. A Random Forest (RF) can recognise a traffic pattern associated with past attacks. To establish disruption, an analyst also needs to know whether the traffic persisted and whether service availability deteriorated [9,11,13]. Explaining why the detector raised an alert answers a different question from establishing what happened on the network.
 
-- **H2 · Energy and quality (primary).** Progressive disclosure reduces mean energy per attempted investigation compared with a conventional tool-using agent while preserving detection and justification quality within predefined tolerances.
-- **H3 · Additional evidence requests.** The adaptive agent requests additional evidence more frequently on RF errors than on correct RF predictions.
-- **H1 · Tree disagreement and RF error (secondary).** As Random Forest trees disagree more, the detector is more likely to misclassify a record. Validation motivated its secondary status. The original measure and direction were retained.
+This distinction matters for an investigator running on a local CPU. Every additional observation takes time to obtain and process. A longer explanation may help an analyst understand a prediction without resolving the uncertainty that matters for a decision. When should an agent spend more resources, and when should it withhold judgement?
 
-### Data and leakage controls
+We study this choice through metacognitive monitoring, the explicit assessment of what is known, what remains uncertain and which action could resolve that uncertainty [5]. We compare two ways of presenting the same underlying evidence to a local language model. The primary question is whether a more selective presentation can save energy while preserving the quality of the investigation.
 
-The local version 4 cache of NetsLab-5GORAN-IDD [1] contained 1,723,817 network rows. We removed 83,635 exact copies and retained conflicting observations. The five targets were benign, denial of service, probe, brute force and web. DoS and DDoS share mechanisms and one flow cannot show coordination across hosts. We merged them and retained original categories and subtypes for analysis. The labels identify experimental scenarios. We excluded radio data because the network records lacked a verified event clock and device mapping.
+### Research hypotheses
 
-| Partition · seed 42 | Rows | Linked groups | Benign | DoS | Probe | Brute force | Web |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Training | 1,212,824 | 13,500 | 61,446 | 726,760 | 127,497 | 19,976 | 277,145 |
-| Validation | 213,679 | 95,291 | 13,300 | 163,015 | 27,898 | 4,295 | 5,171 |
-| Test | 213,679 | 95,281 | 13,300 | 163,014 | 27,898 | 4,295 | 5,172 |
+- **H1 · Detector error (secondary).** As Random Forest trees disagree more, the detector is more likely to misclassify a record.
+- **H2 · Computational efficiency and investigation quality (primary).** Progressive disclosure reduces mean energy per attempted investigation compared with a conventional tool-using agent while preserving detection and justification quality within predefined tolerances.
+- **H3 · Adaptive allocation of effort (secondary).** The adaptive agent requests additional evidence more frequently on RF errors than on correct RF predictions.
 
-Shared UIDs, identical predictors or bidirectional five-tuples linked records transitively. Seven checks found no overlap in these keys, components, exact rows, record IDs or transformed vectors. Yet 2,434 address pairs recurred, and session boundaries were unknown. One component held 90.48% of training rows. Web fell from 22.85% of training to 2.42% of validation. UDP rose from 1.52% to 74.52% of DoS records. This split tests distribution shift within one testbed.
+We first evaluate the detector across the full held-out partition. We then examine a smaller set of cases in which the agent had to decide whether the available evidence justified endorsing the detector’s prediction.
 
-## 2 · How an investigation works
+## 2. Methodology
+
+### 2.1 Network observations and scenario labels
+
+We used the network records from NetsLab-5GORAN-IDD [1]. The labels describe experimental scenarios, so an individual flow may carry an attack label even when its observed behaviour has an ordinary explanation. We therefore treated agreement with a label as a classification outcome and the detector’s prediction as a preliminary lead requiring corroboration.
+
+The five classes were benign, denial of service (DoS), probe, brute force and web. We combined DoS and distributed DoS because a single flow cannot establish coordination across hosts. We retained the original categories and subtypes for analysis. Radio telemetry was excluded because the network records lacked a verified event clock and device mapping for label-independent alignment.
+
+### 2.2 Classification and explanation
+
+The RF [2] used 14 predictors describing protocol, connection state, duration, traffic in each direction and HTTP or file observations. We fitted preprocessing on training data alone. The selected forest comprised 50 bootstrap trees with uniform class weights, a maximum depth of 15 and a minimum of 50 samples per leaf. The class with the highest mean tree probability supplied the lead.
+
+A sigmoid fitted on validation data supplied a separate estimate of attack probability. It imposed no threshold and left the five-class decision unchanged. TreeSHAP [3] explained the raw winning score. We checked that the baseline and signed contributions reconstructed that score to within 10⁻⁸. These contributions describe how the model responded to the inputs [6].
+
+### 2.3 Agent architecture and metacognitive regulation
 
 ![Investigation architecture and separation of evaluation labels](figures/architecture.svg)
 
-**Figure 1.** The model chooses permitted actions in a ReAct-inspired loop [4]. The controller supplies the next evidence view, enforces the limits and renders claims from recorded results. Explanation requires a detector receipt. The other tools can run in different orders.
+**Figure 1.** The local model selects an action, receives its result and can revise the next request [4]. The controller records the evidence for each claim. Scenario labels enter only during independent evaluation.
 
-| Mandatory tool | Evidence and checks |
-|---|---|
-| Traffic inspection | Compare observed values with 61,446 benign training records. Use protocol-specific statistics at support ≥100, otherwise disclose the global fallback. |
-| RF detection | Return the raw five scores, winner, votes, release ID and supplementary attack score. |
-| Local explanation | Sum tree-path-dependent SHAP effects by input [3]. The baseline plus signed effects must reconstruct the raw winning score within 10⁻⁸. Attribution describes the model’s response to an input. |
-| Offline retrieval | BM25 ranks 22 passages by query, including seven MITRE ATT&CK entries. Each passage has a stable ID, source and locator. Evaluator labels and selection reasons are excluded. |
+The agent compares traffic with 61,446 benign training records. It reports when fewer than 100 records for a protocol require the global reference. It queries the RF, obtains its explanation and searches 22 offline passages with BM25. The corpus includes seven MITRE ATT&CK entries. Each passage has a stable identifier, source and locator. Explanation requires a detector result. The model can otherwise vary tool order. The controller tracks missing evidence, contradictions, competing explanations and the remaining budget.
 
-**Decision rule.** Baseline A exposes standard comparisons, all feature effects and requested passages. Adaptive B uses progressive disclosure. It presents compact comparisons, extreme contributions, prioritised excerpts, gaps and alternatives. Both retain full receipts. A missing comparison or competing explanation can justify targeted inspection or another search. The controller can endorse the RF lead or withhold it. It cannot choose a different class. Missing mandatory evidence makes the investigation incomplete. Sufficiently documented but unresolved cases go to analyst review. Disagreement never controls escalation.
+When an unresolved question admits a useful follow-up, the agent can request a targeted comparison or another search. If all four tools succeed, it can endorse the RF lead or abstain and refer the case for review. It cannot substitute another class. Missing mandatory evidence leaves the investigation incomplete. Tree disagreement is supplementary and never determines escalation.
 
-**What would corroborate a lead?** A flood requires rate and service-impact evidence beyond transient demand [9,11,13]. A probe requires a pattern across destinations or ports [8,14]. Brute force requires authentication records [10,15]. HTTP metadata cannot identify an injection payload [12]. A busy service, a failed connection or a legitimate scanner can produce similar observations.
+## 3. Experimental Design
 
-**Local execution.** Qwen2.5-1.5B-Instruct [16] ran in llama.cpp b13550 on a Windows x64 Core i5-10310U with 15.71 GiB RAM, four CPU threads and no GPU. Both policies used one slot, 4,096 context tokens, greedy schema-constrained output, seed 42 and up to 256 generated tokens per call. Limits were 11 model calls, eight tool attempts, 32,768 combined tokens, 600 seconds and one retry per failed action type.
+### 3.1 Two evaluations with different units of analysis
 
-## 3 · Detector selection and independent test
+After removing exact copies, we allocated linked records together to limit leakage across training, validation and test partitions. We selected the RF and fitted its calibration before opening the test partition. Appendix A describes the linkage rules, distribution shift and selection procedure.
 
-Fourteen fields cover protocol, connection state, duration, directional traffic counts and HTTP or file observations. We excluded identifiers, addresses, ports, labels, service, history, missed bytes and numeric protocol to limit collection shortcuts and redundancy. Training medians, modes and one-hot encoding yielded 31 inputs.
+**Detector evaluation.** We scored all 213,679 held-out records once. We measured five-class accuracy, macro F1, class-specific errors and calibration. For H1, we defined disagreement D as one minus the fraction of trees voting for the most common class. A tree cast one vote for its highest-scoring class. The RF decision instead averaged class probabilities, so it could differ from the most common vote.
 
-**Selection.** We compared ten fits on one validation split. At 50 trees, moving from inverse-frequency to uniform weights raised macro F1 from 42.78% to 62.11%. Doubling the uniform forest to 100 trees gave 54.52%. Depth 25 gave 46.08%. We then increased the minimum leaf size. Selection prioritised macro F1, accuracy and performance beyond UDP, independently of H1.
+We grouped disagreement into three bands, D = 0, 0 < D ≤ 0.25 and D > 0.25. We compared error rates in the highest and unanimous bands with component-adjusted 95% confidence intervals and examined the intermediate band for departures from monotonicity. We also gave each linked component equal total weight in a sensitivity analysis. Validation motivated treating H1 as secondary. Its direction and measure remained unchanged.
 
-| Minimum leaf size | Validation accuracy | Macro F1 | Missed attacks | Probe recall |
-|---|---:|---:|---:|---:|
-| 50 · selected | 75.90% | 64.28% | 32,268 | 31.77% |
-| 100 | 75.66% | 60.51% | 28,333 | 16.71% |
+**Agent evaluation.** We drew 40 cases from distinct held-out components, with four correct RF predictions and four errors per class. The first draw in each stratum favoured the narrowest gap between the top two class scores. Later draws and execution order used seed 42. This design favoured difficult cases. The agent saw an opaque identifier and 14 predictor values. The evaluator kept labels, selection information and saved predictions separate.
 
-The selected RF [2] used 50 bootstrap trees, depth 15, uniform weights, Gini splits, square-root feature sampling and seed 42. Fitting took 101.03 s. The forest occupied 3.71 MiB and median warmed prediction took 5.30 ms. Training accuracy of 96.46% exceeded validation by 20.56 percentage points. Repeated reuse of one split and seed limits the selection evidence.
+Computational constraints limited evaluation to the first five scheduled cases. **The study did not meet the minimum of 20 cases or cover all attack classes.** Each case went to both policies, alternating which ran first. All ten attempts count towards decision quality. Only cases with valid measurements for both policies in the same warm session contribute to the energy comparison.
 
-### Held-out confusion matrix and class metrics
+### 3.2 Evidence disclosure and energy measurement
 
-Rows are true scenarios. The first five numeric columns are prediction counts. P, R and F1 are percentages. The winner maximises the average raw tree score.
+Baseline A presented standard traffic comparisons, all feature contributions and the requested passages. Adaptive B initially showed compact comparisons, the strongest signed contributions, selected excerpts and unresolved questions. Both policies retained full evidence records and used the same local model, four mandatory tools and resource limits (Appendix B).
+
+For H2, we compared mean CPU package joules per attempted investigation. CodeCarbon read the Windows Energy Metering Interface from case submission through structural validation [7,17]. We computed paired differences as B minus A and divided the mean difference by the mean for A to obtain percentage change. We excluded warm-up and never imputed missing energy.
+
+H2 required complete paired readings and lower mean energy for B than for A. Accuracy, macro F1 and decision coverage could each fall by at most five percentage points. Benign false alarms and unsupported claims could each rise by at most five points. Tool completion and citation resolution could not decline. Abstentions and incomplete attempts counted as misses. The audit protocol counted contradicted or insufficiently supported claims among all checkable factual claims, including uncited ones.
+
+### 3.3 Measuring investigative effort
+
+For H3, we compared the fraction of cases in which B requested additional evidence after an RF error with the fraction after a correct RF prediction. We counted denied requests and excluded mandatory calls, duplicates, cache hits and retries. We examined whether the controller had offered an eligible follow-up and used A as a descriptive comparison.
+
+## 4. Results
+
+### 4.1 Detector performance on the full held-out partition
+
+The RF matched the scenario label on 166,633 of 213,679 records (77.98%). Macro precision, recall and F1 were 72.82%, 72.96% and 67.71%. Performance varied substantially across classes. The RF detected 82.36% of DoS records but only 49.89% of probes. It classified 32,835 of 200,379 attack records as benign and raised false alarms on 13.98% of benign records.
+
+**Table 1.** Held-out confusion matrix. Rows denote scenario labels and the first five numeric columns give predicted counts. Precision (P), recall (R) and F1 are percentages.
 
 | Scenario | Benign | DoS | Probe | Brute | Web | P | R | F1 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -69,85 +87,77 @@ Rows are true scenarios. The first five numeric columns are prediction counts. P
 | Brute force | 1,301 | 249 | 6 | 2,737 | 2 | 51.32 | 63.73 | 56.86 |
 | Web | 726 | 120 | 1 | 42 | 4,283 | 94.84 | 82.81 | 88.42 |
 
-The RF matched 166,633/213,679 scenarios (77.98%). Macro precision, recall and F1 were 72.82%, 72.96% and 67.71%. False alarms affected 13.98% of benign rows. The RF called 32,835/200,379 attack rows benign. DoS dominated the test set. Accuracy outside UDP was 67.87%. Despite high web F1, 257/278 SQL injection and 624/674 XSS records were wrong.
+DoS accounted for most test records. Accuracy fell to 67.87% when the UDP attack subtype was excluded. Even the high aggregate web F1 concealed poor performance on specific subtypes. The RF misclassified 257 of 278 SQL injection records and 624 of 674 cross-site scripting records.
 
-**Score reliability.** The five-class Brier score was 0.4172 and the top-score expected calibration error was 22.27%. These measure different outcomes from binary attack detection.
+The five-class Brier score was 0.4172 and the top-score expected calibration error was 22.27%. On the separate binary task, sigmoid calibration reduced Brier score from 0.10700 to 0.03652 and ten-bin calibration error from 21.95% to 1.58%. The area under the receiver operating characteristic curve (AUROC) remained 0.89656.
 
-**Binary calibration.** Five component-separated validation folds reduced Brier error from 0.11326 to 0.03540 using a sigmoid on the log odds of one minus the benign score. A 0.50 cutoff flagged 60.71% of benign validation cases. The final map fitted on all validation rows reduced test Brier from 0.10700 to 0.03652 and ten-bin calibration error from 21.95% to 1.58%. AUROC stayed at 0.89656. The score supplies context without a threshold or a change to the raw explanation target.
+### 4.2 H1 · Detector error and tree disagreement
 
-## 4 · H2 · Energy and quality
+![H1 · Held-out RF error by tree disagreement, by record and by component](figures/disagreement.svg)
 
-**Scope deviation.** The schedule covered 40 distinct components, with four RF errors and four correct RF predictions per class. Selection prioritised the smallest top-two score gap on the first draw in each group, followed by seeded draws and ordering. Policies alternated AB and BA. Computational constraints limited evaluation to the first five cases. **The minimum of 20 cases and coverage of all attack classes were unmet.**
+**Figure 2.** RF error rates across prespecified disagreement bands. Whiskers show component-adjusted 95% confidence intervals for the record-level estimates. Both weighting schemes place the highest error rate in the intermediate band.
+
+The high band exceeded unanimity by 20.37 percentage points (95% CI 6.86 to 33.89), or 27.42 points with equal component weight. Yet error fell from 24.76% in the intermediate band to 21.63% in the high band. Disagreement ranked errors poorly, with AUROC 0.4612 by record and 0.4953 with equal component weight. **H1 lacked consistent support.**
+
+### 4.3 H2 · Computational efficiency and investigation quality
+
+Of five attempted cases, the RF classified two correctly by scenario and three correctly as benign or attack. The sample contained no brute force or web cases. Interruptions left three complete pairs covering two benign cases and one probe.
 
 ![H2 · CPU package energy for baseline A and adaptive B, complete pairs 02–04](figures/energy.svg)
 
-**Figure 2 · H2.** Each pair compares the same observation under both policies. Cases 01 and 05 each yielded only one valid reading, 810.08 J for 01B and 1,209.31 J for 05A. These readings are excluded from the bars and all paired means.
+**Figure 3.** CPU package energy on the three complete pairs. Run 01A stopped before the first model response with no valid counter increment. Run 05B stopped mid-call with no resource record. The paired means exclude the unpaired readings of 810.08 J for 01B and 1,209.31 J for 05A.
 
-The RF matched 2/5 scenario labels and 3/5 binary outcomes. Brute force and web were absent. The complete pairs also lack DoS. Windows EMI measured CPU package energy from case submission through structural validation [17]. Slot 01A lacked a valid counter increment and 05B ended mid-call without a resource record. Both count towards quality. Missing energy was never imputed.
+**Table 2.** Quality measures cover five assignments per policy. Resource means cover the three pairs in Figure 3.
 
-| H2 · Outcome | Baseline A | Adaptive B |
+| Measure | Baseline A | Adaptive B |
 |---|---:|---:|
 | Completed with four tools / assigned | 4/5 | 4/5 |
 | Completed abstentions / incomplete | 4 / 1 | 4 / 1 |
-| Coverage and exact or binary accuracy | 0/5 | 0/5 |
+| Definite decisions / assigned | 0/5 | 0/5 |
 | Benign false alarms | 0/3 | 0/3 |
 | Resolved / emitted references | 92/92 | 125/125 |
-| Mean CPU package energy, complete pairs | 1,179.86 J | 856.46 J |
+| Mean CPU package energy | 1,179.86 J | 856.46 J |
 | Mean latency, complete pairs | 148.53 s | 107.70 s |
 | Mean input / output tokens | 5,000.67 / 232.00 | 3,304.00 / 209.67 |
 | Mean model time, complete pairs | 140.16 s | 99.24 s |
 | Mean model / tool calls | 4 / 4 | 4 / 4 |
 | Mean sampled peak memory | 1,394.58 MiB | 1,394.29 MiB |
 
-**H2 quality criteria.** Complete energy measurements were required. Accuracy, macro F1 and coverage could each fall by at most five percentage points. False alarm and unsupported-claim rates could each rise by at most five points. Tool completion and citation resolution could not decline. Undecided attempts counted as misses.
+B used less energy in every complete pair, averaging 323.40 J less (27.41%, paired SD 63.13 J). Mean latency fell by 40.84 s (27.49%). The policies made the same number of calls, but B processed 33.93% fewer input tokens. Almost all the time difference arose during inference.
 
-**H2 is inconclusive.** Across pairs 02–04, B used 323.40 J less on average (27.41%, paired SD 63.13 J) and took 40.84 s less (27.49%). Input tokens fell 33.93% with unchanged call counts. Zero coverage leaves accuracy among definite decisions undefined. Missing classes preclude five-class macro F1. Factual support was unaudited.
+All eight completed investigations abstained. Neither policy corrected an RF error. Exact and binary accuracy across assignments were zero, and accuracy among definite decisions was undefined. Missing classes precluded five-class macro F1. **H2 remains inconclusive because the observed energy reduction does not establish that investigation quality was preserved.**
 
-## 5 · H3 · Additional evidence requests
+### 4.4 H3 · Adaptive allocation of investigative effort
 
-**H3 measure.** We compared how often adaptive B requested additional evidence on RF errors and correct RF predictions. Denied requests counted. Mandatory calls, duplicates, cache hits and retries were excluded.
+No completed investigation offered an eligible follow-up. B requested further evidence on 0/3 observed RF errors and 0/1 correct prediction. A recorded 0/2 in each group. The interrupted histories are unknown, so B’s request rate on correct predictions could range from 0% to 50%. **H3 remains inconclusive.**
 
-**H3 is inconclusive.** No completed investigation offered an eligible follow-up. B made additional requests on 0/3 observed errors and 0/1 correct prediction. Baseline A recorded 0/2 in each group. Both interrupted histories are unknown. For B, the request rate on correct predictions could therefore range from 0% to 50%. The experiment cannot distinguish reluctance to investigate from lack of opportunity.
+## 5. Discussion
 
-### H2 and H3 · Outcomes for all five attempted cases
+### 5.1 What the agent could justify
 
-| Case | Scenario | RF lead | Baseline A | Adaptive B |
-|---|---|---|---|---|
-| 01 | Benign | DoS | Interrupted | Abstained |
-| 02 | Benign | DoS | Abstained | Abstained |
-| 03 | Probe | Web | Abstained | Abstained |
-| 04 | Benign | Benign | Abstained | Abstained |
-| 05 | DoS | DoS | Abstained | Interrupted |
+Case 02B illustrates why a high attack score can coexist with insufficient evidence. The RF favoured DoS with a score of 0.504, and the calibrated probability of any attack was 0.937. Yet the eight outbound and fourteen inbound TCP packets fell within the benign 5th–95th percentile ranges. Neither direction carried application bytes. Duration reduced the raw DoS score by 0.127, while zero destination bytes increased it by 0.048. An ordinary connection remained plausible. A single flow could establish neither a sustained rate nor a service disruption.
 
-### Evidence sufficiency in case 02B
+All 31 citations in the report resolved. Nevertheless, the report stated that no directly relevant guidance was available after retrieving a passage on service exhaustion [13]. Whether that passage supported a claim about this flow requires human judgement. Across both policies, eight reports remain unaudited and two are missing. The unsupported-claim rate and the necessity of each abstention remain unknown.
 
-In 02B, both TCP packet counts (eight outbound, fourteen inbound) fell within the benign 5th–95th percentile range. Neither direction carried application bytes. DoS led at 0.504 and the calibrated attack score was 0.937. Duration contributed −0.127 to the DoS score and zero destination bytes contributed +0.048. An ordinary connection remained plausible. The record lacked sustained rate and service-impact evidence.
+### 5.2 Removing the explanation
 
-All 31 references resolved. The report said no directly relevant guidance was available despite retrieving a service-exhaustion passage [13]. A reviewer would need to assess its relevance to this particular flow.
+We repeated case 01B with the explanation tool disabled, separately from the hypothesis tests. Inspection, retrieval and detector results matched the original, including the raw DoS score of 0.602 and calibrated attack score of 0.992. Both runs withheld classification. The original investigation completed with one attribution claim. After the first explanation request and its retry failed, the controller marked the new report incomplete. It identified the missing explanation, omitted all attribution claims and resolved all 28 citations against the remaining evidence.
 
-### Controlled explanation outage · 01B
+The intervention changed what the report asserted while leaving the decision unchanged. The controller offered only a retry after the initial failure and enforced the stopping rule. The observed behaviour therefore supports a claim about the controller’s safeguards. It cannot establish that the language model independently recognised the evidence gap.
 
-We repeated 01B separately with explanation disabled. Inspection, retrieval and detector results matched the intact run, including the raw DoS score (0.602) and calibrated attack score (0.992). The first explanation call and its single retry failed. Both runs withheld classification. The intact run completed with one attribution claim. The diagnostic stopped at the retry limit, marked the report incomplete, identified the missing explanation and omitted all attribution claims. All 28 citations resolved to evidence from this run.
+### 5.3 Interpreting the limits of the evidence
 
-The controller allowed only a retry after the first failure. This demonstrates enforcement of evidence requirements. Independent recognition by the model cannot be inferred. The diagnostic is excluded from all hypothesis tests.
+Unanimity offered uneven reassurance. The RF misclassified all 37 unanimous probe records and correctly classified all 7,672 unanimous DoS records. Escalating only the highest disagreement band would have overlooked 25,327 errors in the middle band. These findings support keeping disagreement supplementary to the assessment of contradictions and competing explanations.
 
-**Audit limits.** Eight reports awaited human review and two were missing. Citation resolution checks traceability. The unsupported-claim rate and necessity of abstention remain unknown.
+The missing evidence differs by attack. Probing requires observations across destinations or ports [8,14], brute force calls for authentication records [10,15], and HTTP metadata alone cannot identify an injection payload [12]. More detail about the same flow cannot supply these observations.
 
-## 6 · H1 · Tree disagreement and RF error
+The shorter inputs under B offer a plausible explanation for the lower inference time. Three pairs cannot separate the effects of prompt length, case mix and execution order. Moreover, the absence of eligible follow-ups means the experiment provides little evidence about how the agent would allocate effort when further information could change its decision. The targeted sample and distribution shift within a single testbed also limit generalisation.
 
-**H1, secondary.** Disagreement is one minus the largest hard-vote share among 50 trees. The class decision uses mean tree probabilities, so it can differ from the hard-vote winner. We analysed all 213,679 held-out records, including the five attempted agent cases. Equal-component weighting gives each linked group total weight one.
+## 6. Conclusion
 
-![H1 · Held-out RF error by tree disagreement, by record and by component](figures/disagreement.svg)
+Pairing energy measurements with evidence traces showed where the policies differed. Adaptive disclosure used fewer input tokens while making the same number of tool calls. It reduced CPU package energy in all three measured pairs. With zero decision coverage, the study could not establish that it preserved quality.
 
-**Figure 3 · H1.** Whiskers show 95% intervals for record-level error, adjusted for linked components. Error was 20.37 percentage points higher above 0.25 disagreement than at unanimity (95% CI 6.86 to 33.89). The difference was 27.42 points with equal component weight. The intermediate band had the highest error under both weighting schemes.
-
-**H1 lacked consistent support.** The endpoint contrast followed the hypothesis, but error did not rise monotonically. Using disagreement to rank RF errors gave a held-out AUROC of 0.4612 by record and 0.4953 with equal component weight. An AUROC of 0.5 corresponds to chance ranking. Validation error also peaked in the middle in eight of ten fits. For the selected forest, the three validation rates were 0.63%, 29.98% and 22.18% (error AUROC 0.3796).
-
-### Implications for investigation
-
-Escalating only the highest band would have overlooked 25,327 errors in the middle band. Even unanimous votes had different meanings across scenarios. The RF misclassified all 37 unanimous probe records and correctly classified all 7,672 unanimous DoS records.
-
-**Conclusion.** The paired energy reduction coincided with shorter inputs and less model time. Three pairs cannot isolate prompt length, policy or order effects. Both policies withheld every completed judgement. The outage showed that the controller could suppress unsupported attribution. Whether adaptive investigation preserves decision quality or targets errors remains unresolved. Disagreement remains supplementary to evidence sufficiency, contradictions and competing explanations.
+A larger evaluation should cover every attack class across independent sessions. It should include cases where a follow-up can distinguish plausible explanations, with blinded reviewers assessing both factual support and whether abstention was warranted.
 
 ## References
 
@@ -169,9 +179,73 @@ Escalating only the highest band would have overlooked 25,327 errors in the midd
 16. Qwen Team. [Qwen2.5-1.5B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF), Apache-2.0. [Pinned Q5_K_M weights](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/dd26da440ef0330c47919d1ecae0966d24022222/qwen2.5-1.5b-instruct-q5_k_m.gguf), 1.54B parameters, 1.29 GB. [llama.cpp b13550](https://github.com/ggml-org/llama.cpp/releases/tag/b13550), MIT.
 17. [CodeCarbon 3.3.3](https://pypi.org/project/codecarbon/3.3.3/), Windows EMI reader. The recorded channel was RAPL_Package0_PKG.
 
-## Appendix A · Reproducibility and evidence
+MITRE ATT&CK material © 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. [Licence](https://attack.mitre.org/resources/legal-and-branding/terms-of-use/).
 
-**Bound records.** The network CSV SHA-256 was `656ff0fe4a5b2a4234a6916d2a24e57ba96a1302fb01f5ea3d32aea3090420f9`. The supplied metadata lists the [dataset DOI](https://doi.org/10.34740/kaggle/dsv/12757426) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The cache header matched the supplied metadata. The release mapping was not independently verified. The 26 input fields reduced to 14 predictors. There were 4,215 predictor vectors with conflicting mapped classes.
+## Appendix A. Data and detector selection
+
+### A.1 Source and partition diagnostics
+
+The network CSV SHA-256 was `656ff0fe4a5b2a4234a6916d2a24e57ba96a1302fb01f5ea3d32aea3090420f9`. The supplied metadata lists the [dataset DOI](https://doi.org/10.34740/kaggle/dsv/12757426) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The cache header matched the supplied metadata. The release mapping was not independently verified.
+
+The version 4 cache contained 1,723,817 network rows. We removed 83,635 exact copies, retaining observations even when the same predictor vector had conflicting mapped labels. There were 4,215 such vectors. We linked records transitively through shared UIDs, identical predictor vectors or bidirectional five-tuples.
+
+| Partition · seed 42 | Rows | Linked groups | Benign | DoS | Probe | Brute force | Web |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Training | 1,212,824 | 13,500 | 61,446 | 726,760 | 127,497 | 19,976 | 277,145 |
+| Validation | 213,679 | 95,291 | 13,300 | 163,015 | 27,898 | 4,295 | 5,171 |
+| Test | 213,679 | 95,281 | 13,300 | 163,014 | 27,898 | 4,295 | 5,172 |
+
+Seven checks found no overlap across partitions in UIDs, predictor vectors, five-tuples, connected components, exact rows, record IDs or transformed vectors. Nevertheless, 2,434 address pairs recurred and session boundaries were unknown. One component held 90.48% of training rows. Web prevalence fell from 22.85% in training to 2.42% in validation. The UDP attack subtype rose from 1.52% to 74.52% of DoS records.
+
+### A.2 Model selection and validation
+
+We excluded identifiers, addresses, ports, labels, service, history, missed bytes and numeric protocol. Training medians, modes and one-hot encoding mapped 14 of 26 fields to 31 model inputs. We compared ten fits on the same validation split. With 50 trees, uniform class weights raised macro F1 from 42.78% under inverse-frequency weighting to 62.11%. The 100-tree trial yielded 54.52% and the depth-25 trial yielded 46.08%.
+
+| Minimum leaf size | Accuracy | Macro F1 | Missed attacks | Probe recall |
+|---|---:|---:|---:|---:|
+| 1 | 69.39% | 62.11% | 46,202 | 33.20% |
+| 10 | 73.82% | 63.50% | 36,653 | 32.34% |
+| 20 | 74.84% | 63.78% | 34,476 | 31.77% |
+| 50 · selected | 75.90% | 64.28% | 32,268 | 31.77% |
+| 100 | 75.66% | 60.51% | 28,333 | 16.71% |
+
+We prioritised macro F1, accuracy and performance outside the UDP subtype independently of disagreement. A minimum leaf size of 100 reduced missed attacks but nearly halved probe recall relative to 50. Training accuracy of 96.46% exceeded validation by 20.56 percentage points. Reusing one split and seed limits the selection evidence.
+
+Validation macro precision, recall and F1 were 72.35%, 70.46% and 64.28%. The confusion matrix follows the conventions of Table 1.
+
+| Scenario | Benign | DoS | Probe | Brute | Web | P | R | F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Benign | 11,841 | 1,223 | 3 | 220 | 13 | 26.84 | 89.03 | 41.25 |
+| DoS | 26,289 | 134,341 | 5 | 2,370 | 10 | 89.18 | 82.41 | 85.66 |
+| Probe | 4,070 | 14,697 | 8,864 | 66 | 201 | 99.89 | 31.77 | 48.21 |
+| Brute force | 1,271 | 242 | 2 | 2,780 | 0 | 50.74 | 64.73 | 56.89 |
+| Web | 638 | 129 | 0 | 43 | 4,361 | 95.11 | 84.34 | 89.40 |
+
+## Appendix B. Measurement and reproducibility
+
+### B.1 Detector and agent configuration
+
+The RF used Gini splits, square-root feature sampling and seed 42. Fitting took 101.03 s, the model occupied 3.71 MiB and median warmed prediction took 5.30 ms. In five component-separated validation folds, a sigmoid on the log odds of one minus the benign score reduced binary Brier score from 0.11326 to 0.03540. A 0.50 cutoff flagged 60.71% of benign validation records. We fitted the final sigmoid on all validation records and applied no cutoff.
+
+Validation error peaked in the middle disagreement band in eight of ten fits. The selected model’s rates were 0.63%, 29.98% and 22.18% (error AUROC 0.3796). For the held-out intervals, we aggregated error residuals by linked component and included covariance between bands in the normal approximation for the contrast.
+
+Qwen2.5-1.5B-Instruct [16] ran in llama.cpp b13550 on a Windows x64 Core i5-10310U with 15.71 GiB RAM, four CPU threads and no GPU. Both policies used one slot, 4,096 context tokens, greedy schema-constrained output, seed 42 and up to 256 generated tokens per call. Limits were 11 model calls, eight tool attempts, 32,768 combined tokens, 600 seconds and one retry per failed action type.
+
+### B.2 Case selection and measurement
+
+Sampling and order used separate seeded hashes. No case was replaced. The table lists the ten standard attempts. The controlled explanation outage is separate.
+
+| Case | Scenario | RF lead | Baseline A | Adaptive B |
+|---|---|---|---|---|
+| 01 | Benign | DoS | Interrupted | Abstained |
+| 02 | Benign | DoS | Abstained | Abstained |
+| 03 | Probe | Web | Abstained | Abstained |
+| 04 | Benign | Benign | Abstained | Abstained |
+| 05 | DoS | DoS | Abstained | Interrupted |
+
+The complete pairs ran on mains in one warm session after synthetic warm-ups, which were excluded from measurement. Call starts, results and cache origins were logged under investigation and call IDs. The CPU package counter [7,17] includes background activity and excludes other device domains, setup and training. Peak memory sums concurrent driver, server and tool working sets sampled every 200 ms. Shared pages may count twice and peaks may be missed. B used 252.38 J less in the single AB pair and 358.91 J less on average in the two BA pairs. Cases differed by order. There were no scored repeats or per-request energy measurements.
+
+### B.3 Record identifiers and access
 
 | Artifact | Identifier |
 |---|---|
@@ -183,20 +257,6 @@ Escalating only the highest band would have overlooked 25,327 errors in the midd
 | Sample 02B | `261136e1937161f46b7a56787fbba087` |
 | Investigation | `d86c47801c374a979e07dec3aaef2f1d` |
 
-**Evidence chain.** The recorded 02B calls ended in 002 (inspect), 004 (retrieve), 006 (detect) and 008 (explain). Claims C04–07 cite `OBS-04213d5501a3ee6c58125711`. C15 cites `DET-760c7faba6e291943c4891de`. C16 cites `EXP-ff8bc314455adecd7b534e2f`. C17 cites `mitre-t1499-002-5b0ace2e605d32b3` from `KNW-b4e6198c4a6f6b9824ec4cd5`. All four calls were live at collection. The trace stores arguments, timestamps, status, duration and returned evidence. No cache hits were recorded for 02B.
+The recorded 02B calls ended in 002 (inspect), 004 (retrieve), 006 (detect) and 008 (explain). Claims C04–07 cite `OBS-04213d5501a3ee6c58125711`. C15 cites `DET-760c7faba6e291943c4891de`. C16 cites `EXP-ff8bc314455adecd7b534e2f`. C17 cites `mitre-t1499-002-5b0ace2e605d32b3` from `KNW-b4e6198c4a6f6b9824ec4cd5`. All four calls were live at collection. The trace stores arguments, timestamps, status, duration and returned evidence. No cache hits were recorded for 02B.
 
-**H2 measurement.** The three complete pairs ran on mains in one warm session after excluded synthetic warm-ups. Call starts, results and cache origins were logged under investigation and call IDs. The CPU package counter [7,17] includes background activity and excludes other device domains, setup and training. Peak memory sums concurrent driver, server and tool working sets sampled every 200 ms. Shared pages may count twice and peaks may be missed. B used 252.38 J less in the single AB pair and 358.91 J less on average in the two BA pairs. Cases differed by order. There were no scored repeats or per-request energy measurements.
-
-**Validation detail.** Macro precision, recall and F1 were 72.35%, 70.46% and 64.28%. The table gives validation confusion counts by true row and per-class precision, recall and F1 in percent. Test support and results appear in Sections 1 and 3.
-
-| Scenario | Benign | DoS | Probe | Brute | Web | P | R | F1 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Benign | 11,841 | 1,223 | 3 | 220 | 13 | 26.84 | 89.03 | 41.25 |
-| DoS | 26,289 | 134,341 | 5 | 2,370 | 10 | 89.18 | 82.41 | 85.66 |
-| Probe | 4,070 | 14,697 | 8,864 | 66 | 201 | 99.89 | 31.77 | 48.21 |
-| Brute force | 1,271 | 242 | 2 | 2,780 | 0 | 50.74 | 64.73 | 56.89 |
-| Web | 638 | 129 | 0 | 43 | 4,361 | 95.11 | 84.34 | 89.40 |
-
-**Evidence files.** The [reduced scoring export](https://github.com/rmshr97/network-intrusion-investigation-agent/blob/main/submission/results/scores.json) covers the ten attempts and full detector partition. The [outage comparison](https://github.com/rmshr97/network-intrusion-investigation-agent/blob/main/submission/results/comparison.json) was verified and attached separately. No full-batch receipt exists. The repository includes the 02B trace and raw resource log. The README explains reconstruction and the limits of replay.
-
-**Attribution.** MITRE ATT&CK material © 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. [Licence](https://attack.mitre.org/resources/legal-and-branding/terms-of-use/).
+The [reduced scoring export](https://github.com/rmshr97/network-intrusion-investigation-agent/blob/main/submission/results/scores.json) covers the ten attempts and full detector partition. The [outage comparison](https://github.com/rmshr97/network-intrusion-investigation-agent/blob/main/submission/results/comparison.json) was verified and attached separately. No full-batch receipt exists. The repository includes the 02B trace and raw resource log. The README explains reconstruction and the limits of replay.
