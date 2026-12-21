@@ -12,11 +12,12 @@ from .effort import allocation,duration
 from .metrics import quality,paired,choose,compare_quality,gate
 
 
-def sealed():
-    home = binding.HOME
+def sealed(replica=False):
+    from replication import protocol
+    home = protocol.BATCH if replica else binding.HOME
     if not (home/"SUCCESS").is_file():
         raise SystemExit("Stage 13 pending. Score only after the paired batch is sealed.")
-    plan,cases = binding.binding()
+    plan,cases = protocol.experiment() if replica else binding.binding()
     mid = fingerprint(plan)
     check(read(home/"manifest.json")==plan and read(home/"SUCCESS")["benchmark_id"]==mid,
           "Unexpected Stage 13 manifest")
@@ -27,7 +28,7 @@ def sealed():
     rows = [runner.checkpoint(home,t,cases[t["case_id"]],mid,sessions,allow_seal=False)
             for t in plan["schedule"]]
     runner.close(home,plan,rows,sessions,verify=True)
-    return references(home,plan,cases,rows)
+    return references(home,plan,cases,rows,protocol.TEST if replica else None)
 
 
 def curtailed():
@@ -36,8 +37,8 @@ def curtailed():
     return references(binding.HOME,plan,cases,rows)
 
 
-def references(home,plan,cases,rows):
-    private = binding.ROOT/"local/heldout/stage12"
+def references(home,plan,cases,rows,private=None):
+    private = private or binding.ROOT/"local/heldout/stage12"
     proof = read(private/"SUCCESS")
     for name in ("paired_rf.csv","metrics.json","predictions.csv","design.json","components.csv"):
         check(digest(private/name)==proof["files"][name],"Changed evaluator input "+name)

@@ -1,7 +1,8 @@
-"""Explicit user-run offline evaluation. No live endpoints or model calls."""
+"""Offline evaluation from recorded investigations and detector predictions."""
 import argparse
 from pathlib import Path
 import reduced
+from replication import protocol
 
 from benchmark import binding
 from detector.predict import check,digest
@@ -42,24 +43,29 @@ def verify(out):
     return result
 
 
-def score(out,curtailed=False):
+def score(out,curtailed=False,replica=False):
     if (out/"SUCCESS").exists():
         verify(out)
         return
     print("Checking sealed standard records and replaying evidence",flush=True)
-    rows,refs,private,mid = paired.curtailed() if curtailed else paired.sealed()
+    batch = protocol.BATCH if replica else binding.HOME
+    rows,refs,private,mid = paired.curtailed() if curtailed else paired.sealed(replica)
     arms = paired.join(rows,refs)
     design = read(private/"design.json")
     print("Computing paired summaries and full-test statistics from saved predictions",flush=True)
     primary = paired.evaluate(arms,design["tolerances"],curtailed)
     full = detector.full_test(private/"predictions.csv",read(private/"metrics.json"),refs)
     provenance = dict(design=binding.DESIGN,stage12=binding.RECEIPT,benchmark_id=mid,
-                      stage13=None if curtailed else digest(binding.HOME/"SUCCESS"),code=code(),
+                      stage13=None if curtailed else digest(batch/"SUCCESS"),code=code(),
                       rf_id=binding.cfg.RF,freeze_id=binding.cfg.FREEZE)
     print("Preparing masked review packets and matching sample",flush=True)
-    result = dict(design_id=binding.ID,provenance=provenance,primary=primary,full_test=full,
-                  tolerances=design["tolerances"],sample=audit.sample(binding.HOME,out,arms,curtailed),
-                  audit=audit.export(binding.HOME,out,arms,curtailed),
+    if replica:
+        provenance.update(design=digest(private/"design.json"),stage12=digest(private/"SUCCESS"),
+                          replication_of=binding.ID)
+    result = dict(design_id=read(private/"SUCCESS")["manifest_id"] if replica else binding.ID,
+                  provenance=provenance,primary=primary,full_test=full,
+                  tolerances=design["tolerances"],sample=audit.sample(batch,out,arms,curtailed),
+                  audit=audit.export(batch,out,arms,curtailed),
                   diagnostic="pending separate review, excluded from standard metrics")
     if curtailed:
         provenance.update(scope_sha256=digest(reduced.CONFIG),reader=digest(Path(reduced.__file__)))
@@ -113,11 +119,15 @@ def diagnostic(out):
     result = verify(out)
     from diagnostic import __main__ as diag
     small = "curtailed" in result
-    home = diag.REDUCED if small else diag.HOME
+    replica = "replication_of" in result["provenance"]
+    home = protocol.WORK/"diagnostic" if replica else diag.REDUCED if small else diag.HOME
     if not (home/"SUCCESS").is_file():
         print("DIAGNOSTIC PENDING. No change to standard results.")
         return
-    manifest,case,control = (diag.prepare_reduced if small else diag.prepare)(binding.HOME)
+    if replica:
+        manifest,case,control = diag.prepare(protocol.BATCH,replica=True)
+    else:
+        manifest,case,control = (diag.prepare_reduced if small else diag.prepare)(binding.HOME)
     check(manifest["benchmark_id"]==result["provenance"]["benchmark_id"],"Diagnostic batch mismatch")
     diag.finish(home,manifest,case,control,True)
     for name in ("comparison.md","comparison.json","validation.json","SUCCESS"):
@@ -129,16 +139,19 @@ def diagnostic(out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action",choices=["run","verify","audit","diagnostic"])
-    parser.add_argument("--reduced",action="store_true",help="Use only the approved ten attempts")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--reduced",action="store_true",help="Original ten attempts only")
+    scope.add_argument("--replication",action="store_true",help="Independent full replication")
     args = parser.parse_args()
     action = args.action
-    home = REDUCED if args.reduced else HOME
+    home = protocol.WORK/"scores" if args.replication else REDUCED if args.reduced else HOME
+    batch = protocol.BATCH if args.replication else binding.HOME
     if action=="run":
-        if not args.reduced and not (binding.HOME/"SUCCESS").is_file():
+        if not args.reduced and not (batch/"SUCCESS").is_file():
             raise SystemExit("Stage 13 is pending. No evaluation started.")
         home.mkdir(parents=True,exist_ok=True)
         with exclusive(home/"score.lock"):
-            score(home,args.reduced)
+            score(home,args.reduced,args.replication)
     else:
         check((home/"SUCCESS").exists(),"No sealed score export")
         dict(verify=verify,audit=reviewed,diagnostic=diagnostic)[action](home)

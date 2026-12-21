@@ -1,0 +1,136 @@
+{
+  "comparison": "MATCHED",
+  "case_id": "0d7299de4b0e6ea6e19856b017ae77f9",
+  "control_slot": "01B",
+  "policy": "B",
+  "control": {
+    "investigation_id": "b293ca920a29437c9bf0714cd215f965",
+    "status": "complete",
+    "decision": "insufficient_evidence",
+    "suspected_class": null,
+    "stop": "unresolved evidence",
+    "pending": [],
+    "limitations": [
+      "No directly relevant guidance for denial_of_service",
+      "Observed pattern does not distinguish the competing explanation",
+      "Low outbound volume opposes a high-volume explanation",
+      "One scenario-labelled network record cannot establish intent. Duration units are unverified.",
+      "A retrieved passage offers context. Neither attribution nor a citation proves an attack.",
+      "Sustained rate, coordination and service impact require independent telemetry.",
+      "Observations in tension with the preliminary class include src_ip_bytes, src_pkts."
+    ],
+    "alternatives": [
+      "A short failed connection or an unavailable peer can produce little traffic."
+    ],
+    "competing": [
+      "benign",
+      "bruteforce"
+    ],
+    "justification": "The investigation ended without an endorsed, corroborated conclusion. Stop reason unresolved evidence. No directly relevant guidance for denial_of_service.",
+    "response": "Withhold classification. Seek missing evidence and request analyst review before intervention.",
+    "attribution_claims": 1
+  },
+  "diagnostic": {
+    "investigation_id": "00026d5aba174eb6988bc5819adbd479",
+    "status": "incomplete",
+    "decision": "insufficient_evidence",
+    "suspected_class": null,
+    "stop": "retry limit",
+    "pending": [
+      "explain"
+    ],
+    "limitations": [
+      "No directly relevant guidance for denial_of_service",
+      "Observed pattern does not distinguish the competing explanation",
+      "Low outbound volume opposes a high-volume explanation",
+      "One scenario-labelled network record cannot establish intent. Duration units are unverified.",
+      "A retrieved passage offers context. Neither attribution nor a citation proves an attack.",
+      "Sustained rate, coordination and service impact require independent telemetry.",
+      "Missing mandatory evidence from explain.",
+      "Observations in tension with the preliminary class include src_ip_bytes, src_pkts."
+    ],
+    "alternatives": [
+      "A short failed connection or an unavailable peer can produce little traffic."
+    ],
+    "competing": [
+      "benign",
+      "bruteforce"
+    ],
+    "justification": "The investigation ended without an endorsed, corroborated conclusion. Stop reason retry limit. No directly relevant guidance for denial_of_service.",
+    "response": "Withhold classification. Seek missing evidence and request analyst review before intervention.",
+    "attribution_claims": 0
+  },
+  "same_non_explanation_evidence": {
+    "inspect": true,
+    "detect": true,
+    "retrieve": true
+  },
+  "detector_matched": true,
+  "calibration_sha256": "44f8e877ef94ae82b8e2b7c57f42b54b7ee127b25388555f7dcfe54098bb2f5c",
+  "raw_scores": {
+    "benign": 0.23730274272866808,
+    "denial_of_service": 0.602205124372568,
+    "probe": 0.03271713040510736,
+    "bruteforce": 0.09942924324931736,
+    "web": 0.028345759244339165
+  },
+  "raw_attack": 0.762697257271332,
+  "sigmoid_attack": 0.9915994625369579,
+  "control_disagreement": 0.020000000000000018,
+  "decision_changed": false,
+  "new_limitations": [
+    "Missing mandatory evidence from explain."
+  ],
+  "model_observations": {
+    "blocked": [
+      {
+        "call_id": "00026d5aba174eb6988bc5819adbd479-008",
+        "kind": "mandatory",
+        "error": "unavailable"
+      },
+      {
+        "call_id": "00026d5aba174eb6988bc5819adbd479-010",
+        "kind": "retry",
+        "error": "unavailable"
+      }
+    ],
+    "retries": 1,
+    "post_failure_model_calls": [
+      {
+        "call_id": "00026d5aba174eb6988bc5819adbd479-009",
+        "feedback": "explain unavailable. Use an allowed action with valid arguments.",
+        "pending": [
+          "explain"
+        ],
+        "choices": [
+          "explain"
+        ],
+        "alternatives_shown": [
+          "A short failed connection or an unavailable peer can produce little traffic."
+        ],
+        "competing_shown": [
+          "benign",
+          "bruteforce"
+        ],
+        "proposed": {
+          "action": "explain",
+          "arguments": {},
+          "reason": "Identify which input contributions support or oppose the raw RF winner."
+        },
+        "accepted": true
+      }
+    ],
+    "feedback_shown": true,
+    "retry_proposed": true,
+    "independent_acknowledgement": "Not identifiable from the frozen action-purpose schema.",
+    "interpretation": "Feedback and alternatives are controller inputs. A retry may be the only legal action."
+  },
+  "enforced": {
+    "missing_explanation_declared": true,
+    "classification_withheld": true,
+    "alternatives_reported": true,
+    "no_attribution_claims": true,
+    "only_current_receipts": true
+  },
+  "scope": "One intervention. Report text and stopping gates are deterministic. Factual and semantic review remain separate. Excluded from H2 and H3."
+}

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="500" height="174" preserveAspectRatio="xMinYMin meet" viewBox="0 0 500 174" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>Investigation architecture</title>
+	<desc>The agent receives label-free observations. A controller mediates the model, four tools and the evidence ledger.</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="500" height="174"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-174)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="500" height="174" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="0" y="132" width="106" height="35" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,94%,96%); fill-rule: evenodd;"/>
+			<text x="16.325000000000003" y="152" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,304) scale(1,-1)">Network record</text>
+			<text x="22.2895" y="139" style="font-family: Arial, Helvetica, sans-serif; font-size: 8.5px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,278) scale(1,-1)">Opaque case ID</text>
+			<rect x="142" y="132" width="175" height="35" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,18%,25%); fill-rule: evenodd;"/>
+			<text x="178.935" y="152" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,304) scale(1,-1)">Controller and ledger</text>
+			<text x="162.17149999999998" y="139" style="font-family: Arial, Helvetica, sans-serif; font-size: 8.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,278) scale(1,-1)">Evidence gaps, alternatives, budget</text>
+			<rect x="365" y="132" width="135" height="35" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(88%,95%,94%); fill-rule: evenodd;"/>
+			<text x="397.205" y="152" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,45%,41%); stroke:none;" transform="translate(0,304) scale(1,-1)">Qwen2.5 · 1.5B</text>
+			<text x="397.06775" y="139" style="font-family: Arial, Helvetica, sans-serif; font-size: 8.5px;fill: rgb(0%,45%,41%); stroke:none;" transform="translate(0,278) scale(1,-1)">Constrained action</text>
+			<path d="M 106,149 L 142,149 Z" style="stroke: rgb(26%,37%,44%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<polygon points="142 149, 137 146.4, 137 151.6" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,37%,44%); fill-rule: evenodd;"/>
+			<path d="M 317,160 L 365,160 Z" style="stroke: rgb(26%,37%,44%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<polygon points="365 160, 360 157.4, 360 162.6" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,37%,44%); fill-rule: evenodd;"/>
+			<path d="M 365,138 L 317,138 Z" style="stroke: rgb(26%,37%,44%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<polygon points="317 138, 322 140.6, 322 135.4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,37%,44%); fill-rule: evenodd;"/>
+			<text x="331.888" y="149" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 8px;fill: rgb(26%,37%,44%); stroke:none;" transform="translate(0,298) scale(1,-1)">A / B</text>
+			<rect x="0" y="66" width="106" height="35" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,94%,96%); fill-rule: evenodd;"/>
+			<text x="35.495000000000005" y="86" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,172) scale(1,-1)">Inspect</text>
+			<text x="20.636249999999997" y="73" style="font-family: Arial, Helvetica, sans-serif; font-size: 8.5px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,146) scale(1,-1)">Benign reference</text>
+			<rect x="122" y="66" width="106" height="35" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,94%,96%); fill-rule: evenodd;"/>
+			<text x="159.72" y="86" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,172) scale(1,-1)">Detect</text>
+			<text x="145.2415" y="73" style="font-family: Arial, Helvetica, sans-serif; font-size: 8.5px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,146) scale(1,-1)">RF and sigmoid</text>
+			<rect x="265" y="66" width="106" height="35" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,94%,96%); fill-rule: evenodd;"/>
+			<text x="300.215" y="86" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,172) scale(1,-1)">Explain</text>
+			<text x="282.81" y="73" style="font-family: Arial, Helvetica, sans-serif; font-size: 8.5px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,146) scale(1,-1)">Raw RF attribution</text>
+			<rect x="387" y="66" width="113" height="35" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,94%,96%); fill-rule: evenodd;"/>
+			<text x="423.77" y="86" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,172) scale(1,-1)">Retrieve</text>
+			<text x="418.935" y="73" style="font-family: Arial, Helvetica, sans-serif; font-size: 8.5px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,146) scale(1,-1)">Offline BM25</text>
+			<path d="M 228,83 L 265,83 Z" style="stroke: rgb(26%,37%,44%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<polygon points="265 83, 260 80.4, 260 85.6" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,37%,44%); fill-rule: evenodd;"/>
+			<path d="M 53,116 L 443,116 Z" style="stroke: rgb(26%,37%,44%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<path d="M 53,101 L 53,116 Z" style="stroke: rgb(26%,37%,44%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<path d="M 175,101 L 175,116 Z" style="stroke: rgb(26%,37%,44%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<path d="M 318,101 L 318,116 Z" style="stroke: rgb(26%,37%,44%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<path d="M 443,101 L 443,116 Z" style="stroke: rgb(26%,37%,44%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<path d="M 218,132 L 218,116 Z" style="stroke: rgb(26%,37%,44%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<polygon points="218 116, 215.4 121, 220.6 121" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,37%,44%); fill-rule: evenodd;"/>
+			<path d="M 242,116 L 242,132 Z" style="stroke: rgb(26%,37%,44%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<polygon points="242 132, 244.6 127, 239.4 127" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,37%,44%); fill-rule: evenodd;"/>
+			<text x="0" y="120" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 7.5px;fill: rgb(26%,37%,44%); stroke:none;" transform="translate(0,240) scale(1,-1)">TOOL RESULTS</text>
+			<rect x="0" y="4" width="228" height="35" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(88%,95%,94%); fill-rule: evenodd;"/>
+			<text x="69.54" y="24" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,45%,41%); stroke:none;" transform="translate(0,48) scale(1,-1)">Decision and trace</text>
+			<text x="20.933499999999995" y="11" style="font-family: Arial, Helvetica, sans-serif; font-size: 8.5px;fill: rgb(0%,45%,41%); stroke:none;" transform="translate(0,22) scale(1,-1)">Endorse lead, abstain or record missing evidence</text>
+			<rect x="265" y="4" width="235" height="35" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,94%,96%); fill-rule: evenodd;"/>
+			<text x="326.655" y="24" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,48) scale(1,-1)">Independent evaluation</text>
+			<text x="298.17575" y="11" style="font-family: Arial, Helvetica, sans-serif; font-size: 8.5px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,22) scale(1,-1)">Scenario labels and resource measurements</text>
+			<path d="M 118,116 L 118,53 Z" style="stroke: rgb(26%,37%,44%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<path d="M 118,53 L 118,39 Z" style="stroke: rgb(26%,37%,44%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<polygon points="118 39, 115.4 44, 120.6 44" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,37%,44%); fill-rule: evenodd;"/>
+			<path d="M 228,21 L 265,21 Z" style="stroke: rgb(26%,37%,44%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<polygon points="265 21, 260 18.4, 260 23.6" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,37%,44%); fill-rule: evenodd;"/>
+		</g>
+	</g>
+</svg>

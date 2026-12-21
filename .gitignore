@@ -335,6 +335,12 @@ validation.json
 !/submission/detector-test.json
 !/submission/validation.md
 !/submission/pilot-resources.jsonl
+!/submission/results/
+/submission/results/*
+!/submission/results/scores.json
+!/submission/results/decisions.json
+!/submission/results/comparison.json
+!/submission/results/validation.json
 !/submission/02B/
 /submission/02B/*
 !/submission/02B/incident.md

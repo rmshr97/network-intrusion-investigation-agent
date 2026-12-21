@@ -1,4 +1,4 @@
-"""User-run paired minimum leaf size comparison. One new RF fit, validation only."""
+"""Paired validation comparison of minimum leaf sizes 10 and 20."""
 import argparse
 from pathlib import Path
 import platform

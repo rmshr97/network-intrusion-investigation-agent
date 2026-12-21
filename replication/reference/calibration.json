@@ -1,0 +1,11 @@
+{
+  "method": "sigmoid_on_attack_log_odds_v1",
+  "epsilon": 1e-12,
+  "model_id": "rf-00f4367e59de22ca43c75434",
+  "fit_partition": "validation",
+  "fit_rows": 213679,
+  "validation_sha256": "8d66dbdf6f5f3ac4a5cdbd051683de01a0d5ce52310115b6a694a270a5f9b0d8",
+  "threshold": null,
+  "slope": 1.9763513150120102,
+  "intercept": 2.4635850853268
+}

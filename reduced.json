@@ -1,6 +1,6 @@
 {
   "scope": "stage13-curtailed-v1",
-  "reason": "Computational and submission-time constraints",
+  "reason": "Computational constraints",
   "required_cases": 20,
   "scheduled_cases": 40,
   "attempted_cases": 5,

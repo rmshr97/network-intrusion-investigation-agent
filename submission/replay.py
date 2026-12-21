@@ -24,7 +24,7 @@ def comparison():
         a, b = rows[pair + "A"], rows[pair + "B"]
         if a["case_id"] != b["case_id"] or a["session"] != b["session"]:
             raise ValueError("Mismatched pair " + pair)
-    lines = ["Means for pairs 02, 03 and 04        A baseline    B adaptive"]
+    lines = ["H2  /  Means for pairs 02–04         Baseline A    Adaptive B"]
     for label, key, unit in [
         ("CPU package energy (J)", "energy_j", 1),
         ("End-to-end time (s)", "seconds", 1),
@@ -41,8 +41,9 @@ def comparison():
     return [*lines, "", "Both policies used four model calls and four tools per complete run.",
             "Five cases attempted, below the required 20. 01A and 05B stopped early.",
             "All eight completed runs abstained. Decision coverage was zero.",
-            "B used 27.41% less mean package energy across three pairs.",
-            "Quality preservation remains unresolved. H2 and H3 are inconclusive."]
+            "H2 inconclusive. Mean CPU package energy fell 27.41% with B.",
+            "Quality preservation could not be established.",
+            "H3 inconclusive. No additional evidence requests were observed."]
 
 
 def sequence():
@@ -131,7 +132,7 @@ def main():
     frames = list(sequence())
     if not preview:
         os.system("cls" if os.name == "nt" else "clear")
-        input("02B  |  SAVED REPLAY  |  Start window capture and press Enter.  ")
+        input("02B  |  SAVED REPLAY  |  Press Enter to begin.  ")
     origin = time.monotonic()
     for offset, title, lines in frames:
         if not preview:
@@ -142,7 +143,7 @@ def main():
               flush=True)
     if not preview:
         time.sleep(max(0, origin + 120 - time.monotonic()))
-        input("\nEnd of replay. Stop recording before pressing Enter.  ")
+        input("\nEnd of replay. Press Enter to close.  ")
 
 
 if __name__ == "__main__":

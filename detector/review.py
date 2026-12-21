@@ -1,4 +1,4 @@
-"""User-run, development-only review of the provisional uniform RF."""
+"""Validation diagnostics for the uniformly weighted forest."""
 import argparse
 from pathlib import Path
 

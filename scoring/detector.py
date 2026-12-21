@@ -91,7 +91,7 @@ def full_test(path,metrics,subset):
 def chart(result):
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="760" height="390">',
            '<rect width="760" height="390" fill="white"/><g font-family="Arial" fill="#19304a">',
-           '<text x="30" y="32" font-size="20">Full test · RF error by tree disagreement</text>']
+           '<text x="30" y="32" font-size="20">H1 · Tree disagreement and RF error (secondary)</text>']
     for tick in range(0,101,25):
         y = 300-2.25*tick
         svg += [f'<path d="M76 {y}H730" stroke="#dbe4ed"/>',

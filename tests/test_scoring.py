@@ -10,7 +10,7 @@ from unittest.mock import patch
 import numpy as np
 
 from detector.preprocessing import CLASSES
-from heldout.storage import encode,read
+from heldout.storage import encode,read,sha
 from scoring import __main__ as cli,audit,detector,effort,metrics,paired
 
 LIMITS = dict(exact_accuracy=.05,macro_f1=.05,coverage=.05,benign_fpr=.05,
@@ -269,8 +269,18 @@ class Scores(unittest.TestCase):
                 self.assertEqual(call.call_count,1)
                 final = read(next((out/"audits").glob("*/result.json")))
                 if small:
-                    from submission_check import inspect
-                    inspect(out)
+                    self.assertEqual(read(out/"matched3.json"),p["matched"])
+                    self.assertEqual(len(read(out/"resource-log.json")),10)
+                    self.assertEqual(p["resources"]["all"]["energy_j"]["n"],3)
+                    for name in ("incident.md","assessment.json","trace.jsonl","claims.json",
+                                 "resources.json","validation.json"):
+                        self.assertTrue((out/"sample"/name).is_file())
+                    review = (out/cli.WORK).read_bytes()
+                    self.assertEqual(final["worksheet_sha256"],sha(review))
+                    self.assertEqual((out/"audits"/sha(review)[:24]/"worksheet.csv").read_bytes(),review)
+                    self.assertEqual(final["source"],sha((out/"SUCCESS").read_bytes()))
+                    self.assertEqual(final["audit"],audit.aggregate(
+                        (out/"audit-template.csv").read_bytes(),review,read(out/"private-key.json")))
                     self.assertEqual(final["audit"]["A"]["available_report_rate"],0)
                     self.assertIsNone(final["audit"]["A"]["unsupported_claim_rate"])
                     self.assertIn("unresolved",final["contrasts"]["primary"]["h2"])

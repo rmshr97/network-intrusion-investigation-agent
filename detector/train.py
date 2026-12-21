@@ -1,4 +1,4 @@
-"""User-run stage 05 CPU training. No validation or test scoring entry points."""
+"""CPU training on the training partition only."""
 import argparse
 from collections import Counter
 from contextlib import closing

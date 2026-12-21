@@ -1,5 +1,4 @@
-# Stages 01–04 use the CPython 3.14.7 standard library only.
-# Stages 05–06 CPU training, prediction and validation, 64-bit CPython 3.14.
+# CPU training, prediction and validation on 64-bit CPython 3.14.7.
 numpy==2.3.5
 scipy==1.16.3
 scikit-learn==1.8.0

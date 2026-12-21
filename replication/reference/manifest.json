@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "model_id": "rf-00f4367e59de22ca43c75434",
+  "rf_manifest_sha256": "ccb21e1d85efbae4c38c45fac43a66a05bd1332c3d0ead45bb3e4b4e5de55874",
+  "calibration_sha256": "44f8e877ef94ae82b8e2b7c57f42b54b7ee127b25388555f7dcfe54098bb2f5c",
+  "validation_sha256": "8d66dbdf6f5f3ac4a5cdbd051683de01a0d5ce52310115b6a694a270a5f9b0d8",
+  "sweep_sha256": "daaf485fb8bbf90c002301742cc9eaffeaec57b2e710cc49e901b375bbd48763",
+  "predictions_sha256": "2085ab44152ceedf2afba589486c8d0dd007e78ee1ca3611477d97bc54de9c9e",
+  "runtime_sha256": {
+    "predict.py": "9a30e5677e8b05380867ea7117912349c496eb475841d03ffed7bfd04723b8aa",
+    "preprocessing.py": "46fc2d050dabdfcf370f5815a5e9c655dd08f4b95094aa2f3123f47ddee4861a",
+    "frozen.py": "77c1f2d6af337fa5dbc072a2c4f263ff42cdbd07f30c6b4e543e619ac805019f"
+  },
+  "freeze_code_sha256": "cbd1dccbb0dcb8ce2efddd52d1e603f8732d2f0a06d089a7d32075accfbb6f25",
+  "versions": {
+    "python": "3.14.7",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.2",
+    "threadpoolctl": "3.6.0"
+  },
+  "cross_fitted_validation": {
+    "raw_attack": {
+      "brier": 0.11326005253801799,
+      "group_brier": 0.15418486237781132,
+      "fold_brier": [
+        0.11063868304507,
+        0.09537324352167277,
+        0.11516633678299074,
+        0.1279557059900713,
+        0.11716638475641152
+      ],
+      "ece": 0.24260013253737459,
+      "above_half": {
+        "coverage": 1.0,
+        "deferred": 0,
+        "deferred_attacks": 0,
+        "missed": 25471,
+        "false_alarms": 2656,
+        "attack_recall_accepted": 0.8728858812550218,
+        "benign_fpr_accepted": 0.19969924812030077,
+        "error_accepted": 0.13163202748047304
+      },
+      "auc": 0.9049833310238001
+    },
+    "sigmoid_attack": {
+      "brier": 0.0353998291142845,
+      "group_brier": 0.05634644748195453,
+      "fold_brier": [
+        0.026340961493532895,
+        0.031809271676258556,
+        0.03523085710594888,
+        0.04236410658592668,
+        0.04125408569629101
+      ],
+      "ece": 0.013291002529105554,
+      "above_half": {
+        "coverage": 1.0,
+        "deferred": 0,
+        "deferred_attacks": 0,
+        "missed": 622,
+        "false_alarms": 8075,
+        "attack_recall_accepted": 0.9968958823030357,
+        "benign_fpr_accepted": 0.6071428571428571,
+        "error_accepted": 0.04070123877404892
+      },
+      "auc": 0.9034514148320512
+    }
+  },
+  "explanation_target": "raw five-class RF",
+  "automatic_threshold": null
+}

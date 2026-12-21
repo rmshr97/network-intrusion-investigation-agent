@@ -47,11 +47,15 @@ def choose(home, plan, rows):
     raise ValueError("No complete standard control. Do not substitute a pilot or a diagnostic.")
 
 
-def prepare(home):
+def prepare(home,replica=False):
     if not (home/"SUCCESS").is_file():
         raise SystemExit("Stage 13 has no completion receipt. Leave an active batch alone. "
                          "After completion verify it before running this diagnostic.")
-    plan,cases = binding.binding()
+    if replica:
+        from replication.protocol import experiment
+        plan,cases = experiment()
+    else:
+        plan,cases = binding.binding()
     mid = fingerprint(plan)
     receipt = read(home/"SUCCESS")
     hashes = receipt["files"]
@@ -60,7 +64,7 @@ def prepare(home):
     for name in ("manifest.json","summary.json","summary.md","attempts.jsonl"):
         check(digest(home/name)==hashes[name], "Changed Stage 13 file "+name)
     summary = read(home/"summary.json")
-    check(summary["design_id"]==binding.ID and summary["benchmark_id"]==mid
+    check(summary["design_id"]==plan.get("design_id",binding.ID) and summary["benchmark_id"]==mid
           and summary["slots"]==len(plan["schedule"])==80 and summary["pairs"]==40
           and all(summary["policies"][k]["assigned"]==40 for k in "AB"),
           "Expected a sealed paired batch of 80 slots")
@@ -96,7 +100,7 @@ def control_for(home,plan,cases,task,last,batch_receipt,slot_receipt):
     manifest = dict(stage=14, purpose="Single explanation outage, excluded from all standard aggregates",
                     selection=RULE, explanation_last=last, task=task, benchmark_id=mid,
                     benchmark_receipt=batch_receipt, control_receipt=digest(control/"SUCCESS"),
-                    control_investigation=validation["investigation_id"], design_id=binding.ID,
+                    control_investigation=validation["investigation_id"], design_id=plan.get("design_id",binding.ID),
                     rf_id=plan["rf_id"], freeze_id=plan["freeze_id"],
                     calibration_sha256=plan["calibration_sha256"], limits=plan["limits"],
                     policy_version=plan["policy_version"], model=plan["model"],

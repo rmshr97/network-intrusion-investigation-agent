@@ -1,16 +1,19 @@
 # Two-minute replay of held-out investigation 02B
 
-Run this from the repository root in PowerShell. Only Python's standard library and the checked-in files are needed. On another machine with Python 3.10 or newer on PATH, use `python` in place of the virtual environment executable.
+The [published trace](submission/02B/trace.jsonl) records the first completed investigation in a fully measured pair. The demonstration checks the sample hashes and displays the evidence in chronological order. It uses Python 3.10 or newer and the standard library. From the repository root in PowerShell, run either the timed replay or the immediate preview.
 
 ```powershell
-.\.venv\Scripts\python.exe -B .\submission\replay.py
+py -3 -B .\submission\replay.py
 ```
 
-Maximize the terminal and leave at least 80 columns and 26 rows visible. At the ready prompt, use Snipping Tool → Record → New. Select just the terminal area, turn off both microphone and system audio and start capture. Press Enter once. Stop capture at the end prompt, save the MP4 outside the repository, then press Enter to exit. Add `--preview` to inspect the screens immediately without timing or recording.
+```powershell
+py -3 -B .\submission\replay.py --preview
+```
 
-Every screen identifies the replay. The two-minute schedule gives reading time. The call offsets show the original execution times. This demonstrates saved evidence and does not perform the live submission or tool execution requested in Part 5.
+The timed version starts on Enter. An 80-column terminal with 26 visible lines accommodates each screen. Playback intervals provide reading time. The reported call times refer to the original execution. This replay performs no live inference, tool calls or energy measurements.
 
-| Recording time | Screen |
+
+| Playback time | Screen |
 |---|---|
 | 0:00–0:12 | Original Qwen model, CPU environment and recorded request |
 | 0:12–0:26 | Inspect packets and IP bytes against benign TCP traffic |
@@ -19,6 +22,6 @@ Every screen identifies the replay. The two-minute schedule gives reading time. 
 | 0:56–1:10 | Show the largest signed TreeSHAP contributions |
 | 1:10–1:28 | Read the abstention, four citations, alternative and response |
 | 1:28–1:41 | Show structural validation, factual review status and cost |
-| 1:41–2:00 | Compare baseline A and adaptive B on three complete pairs |
+| 1:41–2:00 | H2 energy and quality for baseline A and adaptive B, followed by H3 additional evidence requests |
 
-See the [saved investigation and A/B results](submission/README.md) for the files and comparison method.
+The [published evidence](submission/README.md) separates the three paired energy measurements (H2) from additional evidence requests (H3). The secondary analysis of tree disagreement and RF error (H1) uses the full held-out detector partition.

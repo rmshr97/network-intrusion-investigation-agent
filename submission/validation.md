@@ -1,16 +1,16 @@
 # Five minimum leaf sizes · exploratory validation
 
-All five use 50 trees. Only leaf50 and leaf100 were newly fitted.
-Provisional candidate for review **leaf50** (rf-00f4367e59de22ca43c75434).
-For the first four steps retain models within 0.5 percentage points of the best remaining value. This practical tolerance does not establish equivalence. Drop a survivor if another is at least as good on misses, high-score misses, false alarms, sigmoid Brier and raw binary AUROC, and better on at least one. Prefer the smallest remaining forest subject to review.
+The five leaf-size configurations used 50 uniformly weighted trees with depth capped at 15. The selected model was **leaf50** (`rf-00f4367e59de22ca43c75434`). The selection process retained configurations within 0.5 percentage points of the best remaining result on each successive criterion. This tolerance does not establish equivalence.
 
-- Macro F1 · leaf20, leaf50
-- Accuracy · leaf50
-- Outside UDP macro F1 · leaf50
-- Equal subtype recall · leaf50
-- Undominated on errors and binary scores · leaf50
+| Criterion | Remaining candidates |
+|---|---|
+| Macro F1 | leaf20, leaf50 |
+| Accuracy | leaf50 |
+| Outside-UDP macro F1 | leaf50 |
+| Equal subtype recall | leaf50 |
+| Joint error and calibration comparison | leaf50 |
 
-Review subtype losses, misses, false alarms, calibration and timing before approval. No automatic promotion. Saved timings span sessions and exclude agent work.
+The choice considered missed attacks, high-score misses, false alarms, sigmoid Brier score, binary AUROC and model size. Timings span sessions and exclude agent work.
 
 Higher five-way accuracy and macro F1 are desirable. Positive gaps favour training.
 
@@ -85,7 +85,7 @@ xss | 644 | 11.49% / 431 | 11.18% / 427 | 12.27% / 436 | 11.18% / 449 | 10.56% /
 Subtype cells give mapped-class recall / calls labelled benign. The benign row counts true negatives.
 Missed attacks use the original five-way winner unless a binary screen is specified.
 Latency is warmed, in-memory RF scoring only. Binary calibration is cross-fitted and diagnostic.
-Compare candidates against the same reference. No threshold or model has been adopted.
+The selected detector retains the raw five-way decision. A supplementary sigmoid maps the attack score without a decision threshold.
 
 ## Additional reliability and generalisation checks
 
@@ -102,12 +102,12 @@ Folds improving binary Brier | 5/5 | 5/5 | 5/5 | 5/5 | 5/5
 
 Outside UDP excludes only the original udp attack subtype. The >0.5 screens are illustrative.
 
-## H1 · secondary detector investigation
+## H1 · Tree disagreement and RF error (secondary)
 
 As Random Forest trees disagree more, the detector is more likely to misclassify a record.
-Each cell gives five-way errors / records and error rate. Contrasts are high minus zero in pp.
+Tree disagreement D is one minus the largest hard-vote share. The three band columns show RF errors, record counts and error rates. Contrasts are in percentage points (pp). Each linked component receives equal total weight in the final column.
 
-Configuration | Zero | (0, 0.25] | >0.25 | Records | Equal components
+Configuration | D = 0 | 0 < D ≤ 0.25 | D > 0.25 | High minus zero by record (pp) | High minus zero by component (pp)
 ---|---:|---:|---:|---:|---:
 Inverse weights | 15,820/35,487 (44.58%) | 20,964/37,813 (55.44%) | 107,632/140,379 (76.67%) | +32.09 | +18.56
 Square-root weights | 13,672/34,600 (39.51%) | 33,362/51,998 (64.16%) | 37,770/127,081 (29.72%) | -9.79 | +3.71
@@ -122,7 +122,7 @@ leaf100 | 1,372/15,545 (8.83%) | 16,984/71,808 (23.65%) | 33,654/126,326 (26.64%
 
 Among 10 fits with all three bands, 6 had a positive endpoint contrast and 8 had the highest error in the intermediate band.
 The direction is inconsistent and error is frequently non-monotonic. Reused validation cases make these comparisons dependent. H1 lacks consistent support.
-Disagreement is supplementary. Base investigation decisions on evidence sufficiency, contradictions, competing explanations and available resources.
+The controller treats disagreement as supplementary. It evaluates evidence sufficiency, contradictions, competing explanations and remaining resources.
 
 Signal · error AUROC / component-weighted AUROC | leaf1 | leaf10 | leaf20 | leaf50 | leaf100
 ---|---:|---:|---:|---:|---:

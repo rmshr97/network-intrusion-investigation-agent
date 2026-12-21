@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="500" height="177" preserveAspectRatio="xMinYMin meet" viewBox="0 0 500 177" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>H2 · Energy and quality (primary) · CPU package energy in joules</title>
+	<desc>Paired baseline and adaptive energy for cases 02 to 04.</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="500" height="177"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-177)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="500" height="177" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="4" y="161" width="9" height="9" rx="1" ry="1" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(16%,32%,47%); fill-rule: evenodd;"/>
+			<text x="18" y="162" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 9.5px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,324) scale(1,-1)">Baseline A</text>
+			<rect x="102" y="161" width="9" height="9" rx="1" ry="1" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,45%,41%); fill-rule: evenodd;"/>
+			<text x="116" y="162" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 9.5px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,324) scale(1,-1)">Adaptive B</text>
+			<text x="319.29650000000004" y="162" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 8.5px;fill: rgb(26%,37%,44%); stroke:none;" transform="translate(0,324) scale(1,-1)">H2   /   CPU PACKAGE ENERGY IN JOULES</text>
+			<path d="M 60,19 L 60,148 Z" style="stroke: rgb(26%,37%,44%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<text x="57.5814" y="6" style="font-family: Arial, Helvetica, sans-serif; font-size: 8.7px;fill: rgb(26%,37%,44%); stroke:none;" transform="translate(0,12) scale(1,-1)">0</text>
+			<path d="M 153,19 L 153,148 Z" style="stroke: rgb(92%,94%,96%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<text x="145.7442" y="6" style="font-family: Arial, Helvetica, sans-serif; font-size: 8.7px;fill: rgb(26%,37%,44%); stroke:none;" transform="translate(0,12) scale(1,-1)">300</text>
+			<path d="M 246,19 L 246,148 Z" style="stroke: rgb(92%,94%,96%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<text x="238.7442" y="6" style="font-family: Arial, Helvetica, sans-serif; font-size: 8.7px;fill: rgb(26%,37%,44%); stroke:none;" transform="translate(0,12) scale(1,-1)">600</text>
+			<path d="M 339,19 L 339,148 Z" style="stroke: rgb(92%,94%,96%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<text x="331.7442" y="6" style="font-family: Arial, Helvetica, sans-serif; font-size: 8.7px;fill: rgb(26%,37%,44%); stroke:none;" transform="translate(0,12) scale(1,-1)">900</text>
+			<path d="M 432,19 L 432,148 Z" style="stroke: rgb(92%,94%,96%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<text x="421.1163" y="6" style="font-family: Arial, Helvetica, sans-serif; font-size: 8.7px;fill: rgb(26%,37%,44%); stroke:none;" transform="translate(0,12) scale(1,-1)">1,200</text>
+			<text x="3" y="124" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,248) scale(1,-1)">Case 02</text>
+			<rect x="60" y="130" width="372.07437024074403" height="12" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(16%,32%,47%); fill-rule: evenodd;"/>
+			<text x="438.07437024074403" y="132.5" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 9.3px;fill: rgb(16%,32%,47%); stroke:none;" transform="translate(0,265) scale(1,-1)">1,200.24</text>
+			<rect x="60" y="114" width="256.396378520124" height="12" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,45%,41%); fill-rule: evenodd;"/>
+			<text x="322.396378520124" y="116.5" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 9.3px;fill: rgb(0%,45%,41%); stroke:none;" transform="translate(0,233) scale(1,-1)">827.09</text>
+			<text x="3" y="80" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,160) scale(1,-1)">Case 03</text>
+			<rect x="60" y="86" width="367.89017344938" height="12" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(16%,32%,47%); fill-rule: evenodd;"/>
+			<text x="433.89017344938" y="88.5" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 9.3px;fill: rgb(16%,32%,47%); stroke:none;" transform="translate(0,177) scale(1,-1)">1,186.74</text>
+			<rect x="60" y="70" width="289.65182599062" height="12" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,45%,41%); fill-rule: evenodd;"/>
+			<text x="355.65182599062" y="72.5" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 9.3px;fill: rgb(0%,45%,41%); stroke:none;" transform="translate(0,145) scale(1,-1)">934.36</text>
+			<text x="3" y="36" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,72) scale(1,-1)">Case 04</text>
+			<rect x="60" y="42" width="357.30675702" height="12" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(16%,32%,47%); fill-rule: evenodd;"/>
+			<text x="423.30675702" y="44.5" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 9.3px;fill: rgb(16%,32%,47%); stroke:none;" transform="translate(0,89) scale(1,-1)">1,152.60</text>
+			<rect x="60" y="26" width="250.45848723913207" height="12" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,45%,41%); fill-rule: evenodd;"/>
+			<text x="316.45848723913207" y="28.5" style="font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 9.3px;fill: rgb(0%,45%,41%); stroke:none;" transform="translate(0,57) scale(1,-1)">807.93</text>
+		</g>
+	</g>
+</svg>

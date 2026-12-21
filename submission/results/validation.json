@@ -1,0 +1,10 @@
+{
+  "structural_validation": "PASS",
+  "factual_review": "pending",
+  "resolved": 28,
+  "emitted": 28,
+  "missing_tools": [
+    "explain"
+  ],
+  "investigation_id": "00026d5aba174eb6988bc5819adbd479"
+}

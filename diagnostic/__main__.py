@@ -65,11 +65,18 @@ def finish(home, manifest, case, control, verify):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode",choices=("run","verify","finalize"))
-    parser.add_argument("--reduced",action="store_true",help="Use the verified curtailed collection")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--reduced",action="store_true",help="Use the verified curtailed collection")
+    scope.add_argument("--replication",action="store_true",help="Independent full replication")
     args = parser.parse_args()
     mode = args.mode
     home = REDUCED if args.reduced else HOME
-    manifest,case,control = (prepare_reduced if args.reduced else prepare)(binding.HOME)
+    if args.replication:
+        from replication import protocol
+        home = protocol.WORK/"diagnostic"
+        manifest,case,control = prepare(protocol.BATCH,replica=True)
+    else:
+        manifest,case,control = (prepare_reduced if args.reduced else prepare)(binding.HOME)
     print("Verified control",manifest["task"]["slot"],home,flush=True)
     if mode=="run":
         check(not home.exists(),"Existing diagnostic preserved. Verify it or finalize a sealed capture.")

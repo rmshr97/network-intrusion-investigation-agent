@@ -22,7 +22,7 @@ def tables(report):
         counts = ["—"]*4 if p=="RF" else [q["abstentions"],q["incomplete"],q["all_tools"],
                                          f"{q['resolved']}/{q['emitted']}"]
         lines.append(" | ".join([p,*map(pct,rates),*map(str,counts)]))
-    lines += ["","Matched resources | Pairs | A | B | B minus A | Change (%) | Paired SD | Missing",
+    lines += ["","Matched resources | Pairs | Baseline A | Adaptive B | B minus A | Change (%) | Paired SD | Missing",
               "---|---:|---:|---:|---:|---:|---:|---:"]
     for k,v in report["resources"]["all"].items():
         lines.append(" | ".join([k,str(v["n"]),*[fmt(v[x]) for x in ("A","B","delta","percent","sd")],
@@ -37,7 +37,7 @@ def tables(report):
         lines += ["",f"{arm} corrected {q['corrected']}/{q['rf_errors']} RF errors. "
                   f"Challenged or abstained on {q['challenged_or_abstained']}. "
                   f"Harmful overrides {q['harmful_overrides']}/{q['rf_correct']}. "
-                  f"Abstentions on RF successes {q['correct_rf_abstained']}."]
+                  f"Abstentions on correct RF predictions {q['correct_rf_abstained']}."]
     return lines
 
 
@@ -64,8 +64,8 @@ def effort(report):
 
 def render(result):
     p = result["primary"]
-    lines = ["# Stage 15 · offline score summary","",result["design_id"],"",
-             "## H2 · assigned cases","",*tables(p),"",
+    lines = ["# Held-out evaluation","",result["design_id"],"",
+             "## H2 · Energy and quality (primary)","",*tables(p),"",
              "Abstentions and incomplete reports count as misses. Scenario agreement does not verify intent. "
              "The targeted sample cannot estimate population accuracy.",
              "", "Energy is measured gross CPU package J including host activity. No estimation. "
@@ -73,14 +73,13 @@ def render(result):
              "monitoring, report writing and structural replay. Setup, warm-up and aggregation are excluded.",
              "",f"Manual audit pending for {result['audit']['reports']} reports. "
              f"Missing reports {len(result['audit']['missing'])}. Diagnostic {result['diagnostic']}.",
-             "", "## H3 · optional requests",*effort(p),"",
+             "", "## H3 · Additional evidence requests",*effort(p),"",
              "Costs are direct optional tool seconds including linked repairs. Per-request joules are unavailable. "
              "A provisional change does not establish benefit. Intervals and tests are descriptive."]
     if "curtailed" in result:
         m = p["matched"]
         lines[4:4] = ["**Curtailed evaluation. The minimum of 20 cases was not met.** "
-                      "Computational and submission-time constraints curtailed the intended 20-case "
-                      "evaluation to five attempted cases from a frozen schedule of 40. "
+                      "Computational constraints limited evaluation to the first five of 40 scheduled cases. "
                       "Eight of ten investigations completed. Slots 01A and 05B were interrupted. "
                       "Only 02–04 have paired measurements. All ten attempts remain in quality accounting.",
                       "", "Missing scenarios among attempts · "+", ".join(p["missing_classes"])+
@@ -103,7 +102,7 @@ def render(result):
         lines.append(f"- {k} attack score · Brier {fmt(b['brier'])}, "
                      f"ECE {pct(b['expected_calibration_error'])}, AUROC {fmt(b['roc_auc'])}.")
     h = rf["h1"]
-    lines += ["","## H1 · tree disagreement","",
+    lines += ["","## H1 · Tree disagreement and RF error (secondary)","",
               "Band | Errors / rows | Rate | 95% component-adjusted CI (proportion)",
               "---|---:|---:|---:"]
     for b in h["bands"]:
@@ -112,6 +111,6 @@ def render(result):
               f"Error AUROC {fmt(h['auc'])}, equal-component AUROC {fmt(h['equal_component_auc'])}.",
               "", "![Disagreement bands](disagreement.svg)","",
               "Inspect scores.json for individual pairs, omissions, order, complete-pair and class sensitivities. "
-              "Component counts and errors are in local/heldout/stage12/components.csv. "
+              "Component counts and errors are in components.csv alongside the detector predictions. "
               "See the separate audit result for any subsequent human judgements."]
     return ("\n".join(lines)+"\n").encode()
